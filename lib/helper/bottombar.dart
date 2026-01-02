@@ -39,7 +39,7 @@ class CustomBottomBar extends StatelessWidget {
                       context,
                       MaterialPageRoute(builder: (context) => Home()),
                     ),
-                    child: Icon(MdiIcons.homeOutline, size: 30,color: Colors.grey,)),
+                    child: Icon(MdiIcons.homeOutline, size: 30,)),
                 GestureDetector(
                     onTap:()=> Navigator.push(
                       context,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 import '../helper/bottombar.dart';
 import 'addTask.dart';
@@ -15,7 +16,31 @@ class _HomeState extends State<Home> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      bottomNavigationBar: CustomBottomBar(),
+      bottomNavigationBar: DecoratedBox(
+        decoration: BoxDecoration(
+          boxShadow: [
+            BoxShadow(
+              blurRadius: 10,
+              spreadRadius: 2,
+              color: Colors.grey.shade400,
+              offset: Offset(0, 3),
+            )
+          ],
+        ),
+        child:  BottomNavigationBar(
+          backgroundColor: Colors.white,
+        selectedItemColor: Colors.grey,
+          unselectedItemColor: Colors.black,
+          items:[
+            BottomNavigationBarItem(icon: Icon(MdiIcons.listBoxOutline,size: 30,),
+            label: " "),
+            BottomNavigationBarItem(icon: Icon(MdiIcons.homeOutline,size: 30,),
+            label: " ",
+            ),
+            BottomNavigationBarItem(icon: Icon(MdiIcons.storeMarker,size: 30,),
+              label: " ",
+            ),
+          ]),),
       body: Stack(
         children:[
           Stack(
