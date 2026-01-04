@@ -52,24 +52,17 @@ lib/
 ```
 
 🛠 Technology Stack
-Frontend
-
+### Frontend
 Flutter
-
 Dart
 
-Backend
-
+### Backend
 Firebase Firestore
-
 Firebase Authentication
 
-APIs & Services
-
+### APIs & Services
 Google Maps API
-
 Geolocation & Geofencing
-
 Local Notifications
 
 ## 📊 Firestore Data Model
@@ -92,99 +85,79 @@ Each user has a private collection of reminders linked to their Firebase Auth UI
 
 ## 🔄 App Flow
 
-User opens the app
-
-Adds a reminder with title and location
-
-Reminder data is stored in Firestore
-
-App registers a geofence on the device
-
-User enters the location radius
-
-App triggers a local notification with sound
+- User opens the app
+- Adds a reminder with title and location
+- Reminder data is stored in Firestore
+- App registers a geofence on the device
+- User enters the location radius
+- App triggers a local notification with sound
 
 ## 📱 Screens & Navigation
 
-Home / Dashboard
+### Home / Dashboard
 
 Quick actions (Add Reminder, List, Map/Settings)
 
-Add Reminder
+### Add Reminder
 
-Enter title, description, radius
+- Enter title, description, radius
+- Pick location using Google Maps
 
-Pick location using Google Maps
+### Map Picker
 
-Map Picker
+- Drop marker or tap to select location
 
-Drop marker or tap to select location
+### Reminder List
 
-Reminder List
+- View all active/inactive reminders
 
-View all active/inactive reminders
+### Settings (optional)
 
-Settings (optional)
-
-Notification sound, radius defaults, permissions
+- Notification sound, radius defaults, permissions
 
 ## 🔐 Permissions Used
 
-Location (Foreground & Background)
-
-Notifications
+- Location (Foreground & Background)
+- Notifications
 
 These are required to ensure reminders trigger accurately even when the app is closed.
 
 ## 🔧 Setup & Installation
-Prerequisites
+### Prerequisites
 
-Flutter SDK
+- Flutter SDK
+- Android Studio / Xcode
+- Firebase Project
+- Google Maps API Key
+- Installation Steps
+- Clone the repository:
 
-Android Studio / Xcode
-
-Firebase Project
-
-Google Maps API Key
-
-Installation Steps
-
-Clone the repository:
-
-git clone https://github.com/your-username/bringit.git
+- git clone https://github.com/your-username/bringit.git
 
 
-Navigate to the project:
+### Navigate to the project:
 
-cd bringit
-
-
-Install dependencies:
-
-flutter pub get
+- cd bringit
+- Install dependencies:
+- flutter pub get
 
 
-Firebase setup:
+### Firebase setup:
 
-Create Firebase project
+- Create Firebase project
+- Enable Firestore & Authentication
+- Add google-services.json (Android)
+- Add GoogleService-Info.plist (iOS)
 
-Enable Firestore & Authentication
+### Run the app:
 
-Add google-services.json (Android)
-
-Add GoogleService-Info.plist (iOS)
-
-Run the app:
-
-flutter run
+- flutter run
 
 ## 🎯 Use Case Examples
 
-Remind me to buy milk when I reach the grocery store
-
-Alert me to bring documents when I arrive at college
-
-Notify me to pick up a parcel near the courier office
+- Remind me to buy milk when I reach the grocery store
+- Alert me to bring documents when I arrive at college
+- Notify me to pick up a parcel near the courier office
 
 ## 🚦 Best Practices Implemented
 Flutter Best Practices
