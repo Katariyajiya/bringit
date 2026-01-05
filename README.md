@@ -53,17 +53,17 @@ lib/
 
 🛠 Technology Stack
 ### Frontend
-Flutter
-Dart
+- Flutter
+- Dart
 
 ### Backend
-Firebase Firestore
-Firebase Authentication
+- Firebase Firestore
+- Firebase Authentication
 
 ### APIs & Services
-Google Maps API
-Geolocation & Geofencing
-Local Notifications
+- Google Maps API
+- Geolocation & Geofencing
+- Local Notifications
 
 ## 📊 Firestore Data Model
 ### Collection Structure
@@ -160,58 +160,37 @@ These are required to ensure reminders trigger accurately even when the app is c
 - Notify me to pick up a parcel near the courier office
 
 ## 🚦 Best Practices Implemented
-Flutter Best Practices
 
-Separation of concerns (services, models, UI)
-
-Reusable widgets
-
-Async-safe Firestore operations
-
-Permission handling before feature access
-
-UX Best Practices
-
-Minimal UI with clear actions
-
-Location-first reminder logic
-
-Background-safe notifications
-
-Clear user feedback for permissions
+- Separation of concerns (services, models, UI)
+- Reusable widgets
+- Async-safe Firestore operations
+- Permission handling before feature access
+- UX Best Practices
+- Minimal UI with clear actions
+- Location-first reminder logic
+- Background-safe notifications
+- Clear user feedback for permissions
 
 ## 🔮 Future Enhancements
-Features
+### Features
 
-Reminder history & analytics
-
-Map view with all reminder pins
-
+- Reminder history & analytics
+- Map view with all reminder pins
 Shared reminders
-
-Dark mode
-
-iOS optimizations
-
-Technical Improvements
-
-Background task optimization
-
-Cloud Functions for analytics
-
-Multi-device sync
-
-Push notifications via FCM
+- Dark mode
+- iOS optimizations
+- Technical Improvements
+- Background task optimization
+- Cloud Functions for analytics
+- Multi-device sync
+- Push notifications via FCM
 
 ## 🤝 Contributing
 
-Follow the existing folder structure
-
-Keep UI minimal and consistent
-
-Use meaningful commit messages
-
-Test geofencing on real devices
+- Follow the existing folder structure
+- Keep UI minimal and consistent
+- Use meaningful commit messages
+- Test geofencing on real devices
 
 ## 📄 License
 
