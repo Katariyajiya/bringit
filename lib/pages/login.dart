@@ -1,12 +1,66 @@
 import 'package:bringit/helper/customButton.dart';
+import 'package:bringit/pages/onboarding.dart';
 import 'package:bringit/pages/signup.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import '../helper/backButton.dart';
 import 'home.dart';
 
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  TextEditingController email = TextEditingController();
+  TextEditingController password = TextEditingController();
+
+  FirebaseAuth auth = FirebaseAuth.instance;
+  bool loading = false;
+
+  void loginNow() async{
+    setState(() {
+      loading = true;
+    });
+    try{
+      await auth.signInWithEmailAndPassword(email: email.text, password: password.text);
+      Navigator.pushAndRemoveUntil(context, MaterialPageRoute(
+          builder: (context)=>Home()), (value) => false );
+    }catch(e){
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(e.toString())));
+    }finally{
+      setState(() {
+        loading = false;
+      });
+    }
+  }
+
+  void resetPassword() async{
+    setState(() {
+      loading=true;
+    });
+    try{
+
+      await auth.sendPasswordResetEmail(email:email.text);
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text('Please check your email to reset password'),
+        backgroundColor: Colors.green.shade300,
+      ));
+
+    }catch(e){
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(e.toString()),
+      ));
+    }finally{
+      setState(() {
+        loading = false;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +68,7 @@ class LoginScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: Colors.white,
-      body: SafeArea(
+      body:loading ?Center(child: CircularProgressIndicator(),) :SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Column(
@@ -22,7 +76,10 @@ class LoginScreen extends StatelessWidget {
             children: [
               // Back button
               SizedBox(height: MediaQuery.sizeOf(context).height/15,),
-              Backbutton(),
+              GestureDetector(
+                  onTap: ()=> Navigator.push(context,
+                      MaterialPageRoute(builder: (context)=>Onboarding())),
+                  child: Backbutton()),
 
               SizedBox(height: MediaQuery.sizeOf(context).height/15,),
 
@@ -51,8 +108,10 @@ class LoginScreen extends StatelessWidget {
 
               // Email field
               TextField(
+               controller: email,
+                obscureText: false,
                 style: TextStyle(
-                    color:Color(0xFFFCFCFC),
+                    color:Colors.black,
                     fontFamily: 'Poppins',
                   fontSize: 16,
                   fontWeight: FontWeight.w400
@@ -70,7 +129,7 @@ class LoginScreen extends StatelessWidget {
                       width: 1,
                     ),
                   ),
-                  hintText: 'Email',
+                  hintText: 'Enter Email',
                   suffixIcon:  SizedBox(
                     width: 32,        // total slot width for the icon
                     child: Center(
@@ -91,8 +150,9 @@ class LoginScreen extends StatelessWidget {
 
               // Password field
               TextField(
+              controller: password,
                 style: TextStyle(
-                    color:Color(0xFFFCFCFC),
+                    color:Colors.black,
                     fontFamily: 'Poppins',
                     fontSize: 16,
                     fontWeight: FontWeight.w400
@@ -134,23 +194,23 @@ class LoginScreen extends StatelessWidget {
               Center(
                 child: TextButton(
                   onPressed: () {},
-                  child: const Text(
-                    'Forgot Password?',
-                    style: TextStyle(
-                      decoration: TextDecoration.underline,
-                      fontSize: 14,
-                      fontFamily: 'Poppins',
-                      color: Colors.black,
-                      fontWeight: FontWeight.w500,
+                  child: InkWell(
+                    onTap: ()=> resetPassword(),
+                    child: const Text(
+                      'Forgot Password?',
+                      style: TextStyle(
+                        decoration: TextDecoration.underline,
+                        fontSize: 14,
+                        fontFamily: 'Poppins',
+                        color: Colors.black,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ),
                 ),
               ),
              Center(child: GestureDetector(
-                 onTap:()=> Navigator.push(
-                   context,
-                   MaterialPageRoute(builder: (context) => Home()),
-                 ),
+                onTap:()=> loginNow(),
                  child: Custombutton(text: "Log in"))),
 
               const SizedBox(height: 24),

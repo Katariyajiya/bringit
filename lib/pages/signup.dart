@@ -1,7 +1,11 @@
+import 'package:bringit/pages/login.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import '../helper/backButton.dart';
 import '../helper/customButton.dart';
+import 'home.dart';
+import 'onboarding.dart';
 
 class Signup extends StatefulWidget {
   const Signup({super.key});
@@ -11,11 +15,37 @@ class Signup extends StatefulWidget {
 }
 
 class _SignupState extends State<Signup> {
+  TextEditingController email = TextEditingController();
+  TextEditingController password = TextEditingController();
+  TextEditingController name = TextEditingController();
+
+
+  FirebaseAuth auth = FirebaseAuth.instance;
+  bool loading = false;
+
+  void registerNow() async{
+    setState(() {
+      loading = true;
+    });
+    try{
+      await auth.createUserWithEmailAndPassword(email: email.text, password: password.text);
+      Navigator.push(context, MaterialPageRoute(builder:(context) => Home()));
+    }
+    catch(e){
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(e.toString())));
+    }finally{
+      setState(() {
+        loading = false;
+      });
+    }
+
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: SafeArea(
+      body:  loading ?Center(child: CircularProgressIndicator(),) :SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Column(
@@ -23,7 +53,10 @@ class _SignupState extends State<Signup> {
             children: [
               // Back button
               SizedBox(height: MediaQuery.sizeOf(context).height/15,),
-              Backbutton(),
+              GestureDetector(
+                  onTap: ()=> Navigator.push(context,
+                      MaterialPageRoute(builder: (context)=>Onboarding())),
+                  child: Backbutton()),
 
               SizedBox(height: MediaQuery.sizeOf(context).height/12,),
 
@@ -57,8 +90,9 @@ class _SignupState extends State<Signup> {
                ),
               ),
               TextField(
+                controller: name,
                 style: TextStyle(
-                    color:Color(0xFFFCFCFC),
+                    color:Colors.black,
                     fontFamily: 'Poppins',
                     fontSize: 16,
                     fontWeight: FontWeight.w400
@@ -76,7 +110,7 @@ class _SignupState extends State<Signup> {
                       width: 1,
                     ),
                   ),
-                  hintText: 'Email',
+                  hintText: 'Enter Username',
                   suffixIcon:  SizedBox(
                     width: 32,        // total slot width for the icon
                     child: Center(
@@ -103,13 +137,14 @@ class _SignupState extends State<Signup> {
                 ),
               ),
               TextField(
+                controller: email,
                 style: TextStyle(
-                    color:Color(0xFFFCFCFC),
+                    color:Colors.black,
                     fontFamily: 'Poppins',
                     fontSize: 16,
                     fontWeight: FontWeight.w400
                 ),
-                obscureText: true,
+                obscureText: false,
                 decoration: InputDecoration(
                   focusedBorder: OutlineInputBorder(
                     borderSide: BorderSide(
@@ -123,7 +158,7 @@ class _SignupState extends State<Signup> {
                       width: 1,
                     ),
                   ),
-                  hintText: 'Email',
+                  hintText: 'Enter Email',
                   suffixIcon: SizedBox(
                     width: 32,        // total slot width for the icon
                     child: Center(
@@ -150,8 +185,9 @@ class _SignupState extends State<Signup> {
                 ),
               ),
               TextField(
+                controller: password,
                 style: TextStyle(
-                    color:Color(0xFFFCFCFC),
+                    color:Colors.black,
                     fontFamily: 'Poppins',
                     fontSize: 16,
                     fontWeight: FontWeight.w400
@@ -170,7 +206,7 @@ class _SignupState extends State<Signup> {
                       width: 1,
                     ),
                   ),
-                  hintText: 'Password',
+                  hintText: 'Enter Password',
                   suffixIcon: SizedBox(
                     width: 32,        // total slot width for the icon
                     child: Center(
@@ -188,13 +224,15 @@ class _SignupState extends State<Signup> {
               ),
 
               SizedBox(height: MediaQuery.sizeOf(context).height/40,),
-              Center(child: Custombutton(text: "Log in")),
+              Center(child: GestureDetector(
+                  onTap: ()=> registerNow(),
+                  child: Custombutton(text: "Sign in"))),
               SizedBox(height: MediaQuery.sizeOf(context).height/40,),
               Center(
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
-                  children: const [
-                    Text("Don’t have an account? ",
+                  children: [
+                    const Text("Don’t have an account? ",
                       style: TextStyle(
                           color:Colors.black,
                           fontFamily: 'Poppins',
@@ -203,14 +241,18 @@ class _SignupState extends State<Signup> {
 
                       ),
                     ),
-                    Text(
-                      "SignIn",
-                      style: TextStyle(
-                          color:Colors.black,
-                          fontFamily: 'Poppins',
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700
+                    InkWell(
+                      onTap:()=> Navigator.push(context,
+                          MaterialPageRoute(builder: (context)=>LoginScreen())),
+                      child: Text(
+                        "SignIn",
+                        style: TextStyle(
+                            color:Colors.black,
+                            fontFamily: 'Poppins',
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700
 
+                        ),
                       ),
                     ),
                   ],

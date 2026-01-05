@@ -1,9 +1,28 @@
 import 'package:bringit/helper/customButton.dart';
+import 'package:bringit/pages/home.dart';
 import 'package:bringit/pages/login.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
-class Onboarding extends StatelessWidget {
+class Onboarding extends StatefulWidget {
   const Onboarding({super.key});
+
+  @override
+  State<Onboarding> createState() => _OnboardingState();
+}
+
+class _OnboardingState extends State<Onboarding> {
+  FirebaseAuth auth = FirebaseAuth.instance;
+
+  void nextScreen() async{
+   // await Future.delayed(Duration(seconds: 3));
+    if(auth.currentUser == null){
+      Navigator.push(context, MaterialPageRoute(builder: (context)=>LoginScreen()));
+    }
+    else{
+      Navigator.push(context, MaterialPageRoute(builder: (context)=>Home()));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -61,10 +80,7 @@ class Onboarding extends StatelessWidget {
             Center(
                 child:
                 GestureDetector(
-                    onTap:()=> Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => LoginScreen()),
-                    ),
+                    onTap:()=>nextScreen(),
                     child: Custombutton(text: "Get Started"))),
           ],
         ),

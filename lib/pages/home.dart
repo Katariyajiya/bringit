@@ -1,3 +1,5 @@
+import 'package:bringit/pages/login.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
@@ -12,6 +14,20 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
+  FirebaseAuth auth = FirebaseAuth.instance;
+
+  void logout() async{
+    try {
+      await auth.signOut();
+      Navigator.pushAndRemoveUntil(context,MaterialPageRoute(
+          builder: (context) => LoginScreen()) ,
+          (value) => false);
+    }catch(e){
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(e.toString())));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -100,6 +116,19 @@ class _HomeState extends State<Home> {
               ),
             ),
           ),
+
+
+
+          Positioned(
+              top: MediaQuery.sizeOf(context).height/20 ,
+              left: MediaQuery.sizeOf(context).width/1.2,
+              child: GestureDetector(
+                  onTap: ()=> logout(),
+                  child: Icon(Icons.settings,size: 25,))),
+
+
+
+
           Positioned(
             top: MediaQuery.sizeOf(context).height/8,
             left: MediaQuery.sizeOf(context).width/12,
