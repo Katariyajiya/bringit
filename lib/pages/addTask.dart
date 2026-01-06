@@ -13,7 +13,7 @@ class Addtask extends StatefulWidget {
 class _AddtaskState extends State<Addtask> {
   @override
   Widget build(BuildContext context) {
-    TextEditingController textController=new TextEditingController();
+    TextEditingController textController= TextEditingController();
     return Scaffold(
       backgroundColor: Colors.white,
       body: Column(
@@ -26,21 +26,19 @@ class _AddtaskState extends State<Addtask> {
           ),
 
           Padding(
-            padding: const EdgeInsets.all(25.0),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children:[
-                Text("New Remainder",
-                style: TextStyle( color: Colors.black,fontWeight: FontWeight.w700,fontFamily: "Poppins",fontSize: 25)
-                ),
-                Icon(Icons.star_outline_rounded,size: 30,)
-              ] ),
+            padding: const EdgeInsets.only(top: 25.0,left: 25,bottom: 10),
+            child: Align(
+              alignment: Alignment.topLeft,
+              child: Text("New Remainder",
+              style: TextStyle(color: Colors.black,fontWeight: FontWeight.w700,fontFamily: "Poppins",fontSize: 22)
+              ),
+            ),
           ),
           Padding(
             padding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             child: Container(
-              height: 120,
+              height: MediaQuery.sizeOf(context).height/8,
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: Color(0xFFF2F2F2),
@@ -86,13 +84,13 @@ class _AddtaskState extends State<Addtask> {
               ),
             ),
           ),
-          SizedBox(height: MediaQuery.sizeOf(context).height/50,),
+          SizedBox(height: MediaQuery.sizeOf(context).height/80,),
           _SmallField(
             label: 'Time',
             icon: Icons.calendar_month_outlined,
           ),
 
-          SizedBox(height: MediaQuery.sizeOf(context).height/50),
+          SizedBox(height: MediaQuery.sizeOf(context).height/80),
 
 
           _SmallField(
@@ -100,7 +98,7 @@ class _AddtaskState extends State<Addtask> {
             icon: Icons.location_on_outlined,
           ),
 
-          SizedBox(height: MediaQuery.sizeOf(context).height/40,),
+          SizedBox(height: MediaQuery.sizeOf(context).height/60,),
 
           Padding(
             padding:
@@ -138,13 +136,13 @@ class _AddtaskState extends State<Addtask> {
                         color: Colors.black,
                         fontWeight: FontWeight.w500,
                         fontFamily: "Poppins",
-                        fontSize: 19)
+                        fontSize: 17)
                   ),
                 ],
               ),
             ),
           ),
-          SizedBox(height: MediaQuery.sizeOf(context).height/4.6,),
+          SizedBox(height: MediaQuery.sizeOf(context).height/3.5,),
           Padding(
             padding:
             const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
@@ -185,6 +183,7 @@ class _AddtaskState extends State<Addtask> {
                                     context,
                                       MaterialPageRoute(builder: (context) => Allremainders()),
                                     ),
+
                     child: const Text(
                       'Save',
                       style: TextStyle(
@@ -220,7 +219,7 @@ class _SmallField extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       child: Container(
-        height: 58,
+        height: MediaQuery.sizeOf(context).height/18,
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
           color: greyBg,

@@ -38,25 +38,62 @@ class _AllremaindersState extends State<Allremainders> {
               ),
             ),
           ),
+          SizedBox(height: MediaQuery.sizeOf(context).height/15,),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: const [
+                      Text(
+                        'Let’s add something to remember',
+                        style: TextStyle(
+                          color: Colors.grey,
+                          fontSize: 14,
+                        ),
+                      ),
+                   //   SizedBox(height: 8),
+                      Divider(thickness: 1),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Container(
+                  height: 44,
+                  width: 44,
+                  decoration: BoxDecoration(
+                    color: Colors.black,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: const Icon(Icons.add, color: Colors.white,size: 30,),
+                ),
+              ],
+            ),
+          ),
+
+          SizedBox(height: MediaQuery.sizeOf(context).height/30,),
+
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Container(
               padding: EdgeInsets.only(left: 20),
               //color: Colors.black,
-              height: 210,
+              height: 120,
               child: Row(
                 children: [
                   Container(
                     width: MediaQuery.sizeOf(context).width*0.6,
-                    height: MediaQuery.sizeOf(context).height*0.16,
+                    height: MediaQuery.sizeOf(context).height*0.118,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(10),
-                      color: Color.fromRGBO(254, 232, 167,1),
+                      color:Color(0xFFF2F2F2),
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black.withOpacity(0.15),
-                          blurRadius: 18,
-                          offset: Offset(0, 15),
+                          blurRadius: 4,
+                          offset: Offset(0, 2),
                           spreadRadius: 1,
                         ),
                       ],
@@ -66,27 +103,27 @@ class _AllremaindersState extends State<Allremainders> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Padding(
-                          padding: const EdgeInsets.only(left: 200.0),
-                          child: Icon(Icons.check_circle_outline_outlined),
+                          padding: const EdgeInsets.only(left: 205.0,top: 5),
+                          child: Icon(Icons.check_circle_outline_outlined,size: 18,),
                         ),
                         Padding(
-                          padding: const EdgeInsets.only(top: 10.0,left: 10),
+                          padding: const EdgeInsets.only(top: 0.0,left: 10),
                           child: Text("Rasmalai 1KG",
                               style: TextStyle(
                                   color: Colors.black,
                                   fontWeight: FontWeight.w500,
                                   fontFamily: "Poppins",
-                                  fontSize: 20)
+                                  fontSize: 14)
                           ),
                         ),
                         Padding(
                           padding: const EdgeInsets.only(left: 10),
                           child: Text("Jayanti sweets",
                               style: TextStyle(
-                                  color:  Color.fromRGBO(251, 188,5,1),
+                                  color:  Colors.black.withOpacity(0.3),
                                   fontWeight: FontWeight.w500,
                                   fontFamily: "Poppins",
-                                  fontSize: 16)
+                                  fontSize: 12)
                           ),
                         ),
 
@@ -104,8 +141,8 @@ class _AllremaindersState extends State<Allremainders> {
                               barRadius: Radius.circular(20),
                             ),
                             Padding(
-                              padding: const EdgeInsets.only(bottom: 18.0),
-                              child: Image.asset("assets/images/tracker.png",scale: 6,),
+                              padding: const EdgeInsets.only(bottom: 15.0),
+                              child: Image.asset("assets/images/greyloc.png",scale: 5,),
                             ),
                           ],
                         )
@@ -115,15 +152,15 @@ class _AllremaindersState extends State<Allremainders> {
                   SizedBox(width: 10,),
                   Container(
                     width: MediaQuery.sizeOf(context).width*0.6,
-                    height: MediaQuery.sizeOf(context).height*0.16,
+                    height: MediaQuery.sizeOf(context).height*0.118,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(10),
-                      color: Color.fromRGBO(254, 232, 167,1),
+                      color:Color(0xFFF2F2F2),
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black.withOpacity(0.15),
-                          blurRadius: 18,
-                          offset: Offset(0, 15),
+                          blurRadius: 4,
+                          offset: Offset(0, 2),
                           spreadRadius: 1,
                         ),
                       ],
@@ -133,27 +170,27 @@ class _AllremaindersState extends State<Allremainders> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Padding(
-                          padding: const EdgeInsets.only(left: 200.0),
-                          child: Icon(Icons.check_circle_outline_outlined),
+                          padding: const EdgeInsets.only(left: 205.0,top: 5),
+                          child: Icon(Icons.check_circle_outline_outlined,size: 18,),
                         ),
                         Padding(
-                          padding: const EdgeInsets.only(top: 10.0,left: 10),
+                          padding: const EdgeInsets.only(top: 0.0,left: 10),
                           child: Text("Rasmalai 1KG",
                               style: TextStyle(
                                   color: Colors.black,
                                   fontWeight: FontWeight.w500,
                                   fontFamily: "Poppins",
-                                  fontSize: 20)
+                                  fontSize: 14)
                           ),
                         ),
                         Padding(
                           padding: const EdgeInsets.only(left: 10),
                           child: Text("Jayanti sweets",
                               style: TextStyle(
-                                  color:  Color.fromRGBO(251, 188,5,1),
+                                  color:  Colors.black.withOpacity(0.3),
                                   fontWeight: FontWeight.w500,
                                   fontFamily: "Poppins",
-                                  fontSize: 16)
+                                  fontSize: 12)
                           ),
                         ),
 
@@ -171,8 +208,8 @@ class _AllremaindersState extends State<Allremainders> {
                               barRadius: Radius.circular(20),
                             ),
                             Padding(
-                              padding: const EdgeInsets.only(bottom: 18.0),
-                              child: Image.asset("assets/images/tracker.png",scale: 6,),
+                              padding: const EdgeInsets.only(bottom: 15.0),
+                              child: Image.asset("assets/images/greyloc.png",scale: 5,),
                             ),
                           ],
                         )
@@ -180,79 +217,15 @@ class _AllremaindersState extends State<Allremainders> {
                     ),
                   ),
                   SizedBox(width: 10,),
-                  Container(
-                    width: MediaQuery.sizeOf(context).width*0.6,
-                    height: MediaQuery.sizeOf(context).height*0.16,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                      color: Color.fromRGBO(254, 232, 167,1),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.15),
-                          blurRadius: 18,
-                          offset: Offset(0, 15),
-                          spreadRadius: 1,
-                        ),
-                      ],
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(left: 200.0),
-                          child: Icon(Icons.check_circle_outline_outlined),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(top: 10.0,left: 10),
-                          child: Text("Rasmalai 1KG",
-                              style: TextStyle(
-                                  color: Colors.black,
-                                  fontWeight: FontWeight.w500,
-                                  fontFamily: "Poppins",
-                                  fontSize: 20)
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(left: 10),
-                          child: Text("Jayanti sweets",
-                              style: TextStyle(
-                                  color:  Color.fromRGBO(251, 188,5,1),
-                                  fontWeight: FontWeight.w500,
-                                  fontFamily: "Poppins",
-                                  fontSize: 16)
-                          ),
-                        ),
 
-                        Row(
-                          children: [
-                            LinearPercentIndicator(
-                              animation: true,
-                              animationDuration: 1000,
-                              lineHeight: 5,
-                              width: 190,
-                              percent: 0.6,
-                              linearStrokeCap: LinearStrokeCap.butt,
-                              progressColor: Color.fromRGBO(52,168,83,1),
-                              backgroundColor: Color.fromRGBO(52,168,83,0.2),
-                              barRadius: Radius.circular(20),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 18.0),
-                              child: Image.asset("assets/images/tracker.png",scale: 6,),
-                            ),
-                          ],
-                        )
-                      ],
-                    ),
-                  ),
-                  SizedBox(width: 10,)
+
 
 
                 ],
               ),
             ),
           ),
+          SizedBox(height: MediaQuery.sizeOf(context).width*0.08,),
           Align(
             alignment: Alignment.topLeft,
             child: Padding(
@@ -261,100 +234,168 @@ class _AllremaindersState extends State<Allremainders> {
                   color: Color.fromRGBO(0,0,0,79),
                   fontWeight: FontWeight.w600,
                   fontFamily: "Poppins",
-                  fontSize: 20,
+                  fontSize: 18,
               ),
                       ),
             ),
           ),
-          SizedBox(height: 15,),
+          SizedBox(height: MediaQuery.sizeOf(context).width*0.05,),
+
           Expanded(
-            child: ListView(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              children: const [
-                TaskTile(
-                  text: 'Lunch with emma',
-                  color: Color.fromRGBO(52,168,83,1),
-                ),
-                SizedBox(height: 10,),                TaskTile(
-                  text: 'pay laundary bills',
-                  color: Color.fromRGBO(52,168,83,1),
-                ),
-                SizedBox(height: 10,),                TaskTile(
-                  text: 'bring pesticide for tulips',
-                  color: Color.fromRGBO(52,168,83,1),
-                  completed: true,
-                ),
-                SizedBox(height: 10,),                TaskTile(
-                  text: 'pay laundary bills',
-                  color: Color(0xFFF1C40F),
-                ),
-                SizedBox(height: 10,),                TaskTile(
-                  text: 'Lunch with emma',
-                  color: Color.fromRGBO(52,168,83,1),
-                ),
-                // SizedBox(height: 10,),
-                // TaskTile(
-                //   text: 'Lunch with emma',
-                //   color: Color.fromRGBO(52,168,83,1),
-                // ),
+            child: ListView.builder(
+              padding: const EdgeInsets.symmetric(horizontal: 20,vertical: 10),
+              itemCount: 6, // number of tasks
+              itemBuilder: (context, index) {
+                return  Container(
+                  width: MediaQuery.sizeOf(context).width/2,
+                  height: MediaQuery.sizeOf(context).height/8,
 
-
-              ],
+                  margin: const EdgeInsets.only(bottom: 15),
+                  padding: const EdgeInsets.only(left: 18,right: 18,top: 15,bottom: 4),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(15),
+                    border: Border.all(
+                        color: Colors.black26,
+                        width: 0.2
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.15),
+                        blurRadius: 4,
+                        offset: Offset(0, 2),
+                        spreadRadius: 1,
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: const [
+                          Expanded(
+                            child: Text(
+                              'Lunch with emma',
+                              style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w500,
+                                  fontFamily: "Poppins"
+                              ),
+                            ),
+                          ),
+                          Icon(
+                            Icons.radio_button_unchecked,
+                            color: Color(0xFF33C37C),
+                            size: 20,
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: MediaQuery.sizeOf(context).height*0.002),
+                      const Text(
+                        'pheonix citadel',
+                        style: TextStyle(
+                            color: Colors.grey,
+                            fontSize: 13,
+                            fontFamily: "Poppins"
+                        ),
+                      ),
+                      SizedBox(height: MediaQuery.sizeOf(context).height*0.009),
+                      const Divider(height: 1,thickness: 0.5,),
+                      SizedBox(height: MediaQuery.sizeOf(context).height*0.007),
+                      const Text(
+                        'Tuesday 11:00–12:00',
+                        style: TextStyle(
+                            color: Colors.grey,
+                            fontSize: 13,
+                            fontFamily: "Poppins"
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
             ),
           ),
+
+          // Expanded(
+          //   child: ListView(
+          //     children: [
+          //       Container(
+          //         width: MediaQuery.sizeOf(context).width/2,
+          //         height: MediaQuery.sizeOf(context).height/8,
+          //
+          //         margin: const EdgeInsets.only(bottom: 15),
+          //         padding: const EdgeInsets.only(left: 18,right: 18,top: 15,bottom: 4),
+          //         decoration: BoxDecoration(
+          //           color: Colors.white,
+          //           borderRadius: BorderRadius.circular(15),
+          //           border: Border.all(
+          //               color: Colors.black26,
+          //               width: 0.2
+          //           ),
+          //           boxShadow: [
+          //             BoxShadow(
+          //               color: Colors.black.withOpacity(0.15),
+          //               blurRadius: 4,
+          //               offset: Offset(0, 2),
+          //               spreadRadius: 1,
+          //             ),
+          //           ],
+          //         ),
+          //         child: Column(
+          //           crossAxisAlignment: CrossAxisAlignment.start,
+          //           children: [
+          //             Row(
+          //               children: const [
+          //                 Expanded(
+          //                   child: Text(
+          //                     'Lunch with emma',
+          //                     style: TextStyle(
+          //                         fontSize: 16,
+          //                         fontWeight: FontWeight.w500,
+          //                         fontFamily: "Poppins"
+          //                     ),
+          //                   ),
+          //                 ),
+          //                 Icon(
+          //                   Icons.radio_button_unchecked,
+          //                   color: Color(0xFF33C37C),
+          //                   size: 20,
+          //                 ),
+          //               ],
+          //             ),
+          //             SizedBox(height: MediaQuery.sizeOf(context).height*0.002),
+          //             const Text(
+          //               'pheonix citadel',
+          //               style: TextStyle(
+          //                   color: Colors.grey,
+          //                   fontSize: 13,
+          //                   fontFamily: "Poppins"
+          //               ),
+          //             ),
+          //             SizedBox(height: MediaQuery.sizeOf(context).height*0.009),
+          //             const Divider(height: 1,thickness: 0.5,),
+          //             SizedBox(height: MediaQuery.sizeOf(context).height*0.007),
+          //             const Text(
+          //               'Tuesday 11:00–12:00',
+          //               style: TextStyle(
+          //                   color: Colors.grey,
+          //                   fontSize: 13,
+          //                   fontFamily: "Poppins"
+          //               ),
+          //             ),
+          //           ],
+          //         ),
+          //       ),
+          //
+          //     ],
+          //   ),
+          // )
         ],
       ),
     );
   }
 }
 
-class TaskTile extends StatelessWidget {
-  final String text;
-  final Color color;
-  final bool completed;
 
-  const TaskTile({
-    super.key,
-    required this.text,
-    required this.color,
-    this.completed = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    const tileGrey = Color(0xFFF5F5F5);
-
-    return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 22),
-      decoration: BoxDecoration(
-        color: tileGrey,
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: Row(
-        children: [
-          Icon(
-            completed ? Icons.check_circle : Icons.radio_button_unchecked,
-            size: 20,
-            color: color,
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Text(
-              text,
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w500,
-                fontFamily: "Poppins",
-                decoration:
-                completed ? TextDecoration.lineThrough : TextDecoration.none,
-                color: completed ? Colors.grey[500] : Colors.black87,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
 

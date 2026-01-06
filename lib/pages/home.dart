@@ -32,31 +32,7 @@ class _HomeState extends State<Home> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      bottomNavigationBar: DecoratedBox(
-        decoration: BoxDecoration(
-          boxShadow: [
-            BoxShadow(
-              blurRadius: 10,
-              spreadRadius: 2,
-              color: Colors.grey.shade400,
-              offset: Offset(0, 3),
-            )
-          ],
-        ),
-        child:  BottomNavigationBar(
-          backgroundColor: Colors.white,
-        selectedItemColor: Colors.grey,
-          unselectedItemColor: Colors.black,
-          items:[
-            BottomNavigationBarItem(icon: Icon(MdiIcons.listBoxOutline,size: 30,),
-            label: " "),
-            BottomNavigationBarItem(icon: Icon(MdiIcons.homeOutline,size: 30,),
-            label: " ",
-            ),
-            BottomNavigationBarItem(icon: Icon(MdiIcons.storeMarker,size: 30,),
-              label: " ",
-            ),
-          ]),),
+      bottomNavigationBar: CustomBottomBar(),
       body: Stack(
         children:[
           Stack(
@@ -103,7 +79,7 @@ class _HomeState extends State<Home> {
           ],
         ),
           Positioned(
-            top: MediaQuery.sizeOf(context).height/20 ,
+            top: MediaQuery.sizeOf(context).height/30 ,
             left: MediaQuery.sizeOf(context).width/25,
             child: Text(
               "BringIt",
@@ -119,14 +95,13 @@ class _HomeState extends State<Home> {
 
 
 
-          Positioned(
-              top: MediaQuery.sizeOf(context).height/20 ,
-              left: MediaQuery.sizeOf(context).width/1.2,
-              child: GestureDetector(
-                  onTap: ()=> logout(),
-                  child: Icon(Icons.settings,size: 25,))),
-
-
+          // Positioned(
+          //     top: MediaQuery.sizeOf(context).height/18 ,
+          //     left: MediaQuery.sizeOf(context).width/1.2,
+          //     child: GestureDetector(
+          //         onTap: ()=> logout(),
+          //         child: Icon(Icons.settings,size: 25,))),
+          //
 
 
           Positioned(
@@ -180,9 +155,9 @@ class _HomeState extends State<Home> {
             ),
           ),
           Align(
-            alignment: Alignment(-0.45, 0.7),
+            alignment: Alignment(-0.36, 0.74),
             child: SizedBox(
-                width: 60,
+                width: 50,
                 height: 60,
                 child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
@@ -198,17 +173,18 @@ class _HomeState extends State<Home> {
                               backgroundColor: Colors.white,
                               padding: EdgeInsets.zero,
                             ),
-                          onPressed: () => Navigator.pop(context),
+                         // onPressed: () => Navigator.pop(context),
+                          onPressed: () {  },
                           child: Center(
-                        child:  Image.asset("assets/images/location.png",scale: 1.9,),
+                        child:  Image.asset("assets/images/location.png",scale: 2.5,),
                 ),
                 ),
                 ),
                 ),
           Align(
-            alignment: Alignment(0.45, 0.7),
+            alignment: Alignment(0.36, 0.74),
             child: SizedBox(
-              width: 60,
+              width: 50,
               height: 60,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
@@ -224,9 +200,10 @@ class _HomeState extends State<Home> {
                   backgroundColor: Colors.white,
                   padding: EdgeInsets.zero,
                 ),
-                onPressed: () => Navigator.pop(context),
+               // onPressed: () => Navigator.pop(context),
+                onPressed: () {},
                 child: Center(
-                  child:  Image.asset("assets/images/bell.png",scale: 1.9,),
+                  child:  Image.asset("assets/images/bell.png",scale: 2.5,),
                 ),
               ),
             ),

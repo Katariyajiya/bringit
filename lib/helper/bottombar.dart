@@ -1,3 +1,4 @@
+import 'package:bringit/pages/profile.dart';
 import 'package:flutter/material.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
@@ -33,19 +34,19 @@ class CustomBottomBar extends StatelessWidget {
                       context,
                       MaterialPageRoute(builder: (context) => Allremainders()),
                     ),
-                    child: Icon(MdiIcons.listBoxOutline,size: 30,)),
+                    child: Icon(Icons.my_library_books_outlined,size: 25,)),
                 GestureDetector(
                     onTap:()=> Navigator.push(
                       context,
                       MaterialPageRoute(builder: (context) => Home()),
                     ),
-                    child: Icon(MdiIcons.homeOutline, size: 30,)),
+                    child: Icon(Icons.home_outlined, size: 25,)),
                 GestureDetector(
                     onTap:()=> Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => Activeremainder()),
+                      MaterialPageRoute(builder: (context) => Profile()),
                     ),
-                    child: Icon(MdiIcons.storeMarker,size: 30,)),
+                    child: Icon(Icons.person_outline,size: 25,)),
               ],
             ),
           ),

@@ -1,11 +1,14 @@
 import 'package:bringit/pages/activeRemainder.dart';
+import 'package:bringit/pages/addTask.dart';
 import 'package:bringit/pages/allRemainders.dart';
+import 'package:bringit/pages/home.dart';
 import 'package:bringit/pages/login.dart';
 import 'package:bringit/pages/onboarding.dart';
+import 'package:bringit/pages/profile.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
-import 'firebase_options.dart';
+import 'features/auth/firebase_options.dart';
 
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
