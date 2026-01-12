@@ -1,3 +1,6 @@
+### authentication - > gmail done , google remaining
+
+
 # BringIt – Location-Based Reminder App
 
 BringIt is a smart location-based reminder application built with Flutter and Firebase that helps users remember tasks when they reach a specific place, not at a specific time.
