@@ -1,4 +1,7 @@
 import 'package:bringit/helper/bottombar.dart';
+import 'package:bringit/pages/home.dart';
+import 'package:bringit/pages/login.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import 'package:flutter/material.dart';
@@ -11,6 +14,12 @@ class Profile extends StatefulWidget {
 }
 
 class _ProfileState extends State<Profile> {
+
+  void logout(){
+    FirebaseAuth.instance.signOut();
+    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginScreen()));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -135,16 +144,21 @@ class _ProfileState extends State<Profile> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Center(
-                  child: Text("Logout",
-                    style: TextStyle(
-                      color: Colors.red,
-                      fontFamily: "Poppins",
-                      fontWeight: FontWeight.w400,
-                      fontSize: 15,
+                  child: InkWell(
+                    onTap: ()=>logout(),
+                    child: Text("Logout",
+                      style: TextStyle(
+                        color: Colors.red,
+                        fontFamily: "Poppins",
+                        fontWeight: FontWeight.w400,
+                        fontSize: 15,
+                      ),
                     ),
                   ),
                 ),
-                Image.asset("assets/images/img.png",scale: 3,)
+                GestureDetector(
+                    onTap: ()=>logout(),
+                    child: Image.asset("assets/images/img.png",scale: 3,))
               ],
             )
           ),
