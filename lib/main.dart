@@ -5,6 +5,7 @@ import 'package:bringit/pages/home.dart';
 import 'package:bringit/pages/login.dart';
 import 'package:bringit/pages/onboarding.dart';
 import 'package:bringit/pages/profile.dart';
+import 'package:bringit/services/set_Location.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
@@ -29,7 +30,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
        // colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home:Onboarding(),
+      home:SetLocation(),
     );
   }
 }
