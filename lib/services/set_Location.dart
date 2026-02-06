@@ -5,7 +5,8 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:location/location.dart';
 
 class SetLocation extends StatefulWidget {
-  const SetLocation({super.key});
+  final double lat,lng;
+  const SetLocation({super.key, required this.lat, required this.lng});
 
   @override
   State<SetLocation> createState() => _SetLocationState();

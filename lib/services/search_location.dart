@@ -1,3 +1,5 @@
+import 'package:bringit/services/location_permission_handler.dart';
+import 'package:bringit/services/set_Location.dart';
 import 'package:flutter/material.dart';
 
 class SearchLocation extends StatefulWidget {
@@ -50,7 +52,13 @@ class _SearchLocationState extends State<SearchLocation> {
               child: Container(
                 margin: EdgeInsets.only(top: 20,),
                 child: ElevatedButton(
-                    onPressed: (){},
+                    onPressed: (){
+                      determinePosition().then((value){
+                        Navigator.push(context, MaterialPageRoute(builder: (context)=>SetLocation(lat: value.latitude,lng: value.longitude,)));
+                      }).onError((error,stackTrace){
+                        print("LOCATION ERROR : ${error.toString()}");
+                      });
+                    },
                     child: Center(
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,

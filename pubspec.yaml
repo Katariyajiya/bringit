@@ -43,6 +43,7 @@ dependencies:
   location: ^5.0.0
   geolocator: ^14.0.2
   package_info_plus: ^8.0.2
+  http: ^1.6.0
 
 
 dev_dependencies:
