@@ -6,18 +6,56 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import '../apiservices/osm_service.dart';
 
 class GoogleMapScreen extends StatefulWidget {
-  const GoogleMapScreen({super.key});
+  final lat,lng;
+  const GoogleMapScreen({super.key, required this.lat, required this.lng});
 
   @override
   State<GoogleMapScreen> createState() => _GoogleMapScreenState();
 }
 
 class _GoogleMapScreenState extends State<GoogleMapScreen> {
-  double defaultlat = 37.43296265331129;
-  double defaultlng = -122.08832357078792;
+  double defaultlat = 0.0;
+  double defaultlng = 0.0;
   PlaceFromCoordinates placeFromCoordinates = PlaceFromCoordinates();
 
   String currentAddress = "Fetching address...";
+
+  void getAddress() async {
+    try {
+      final value = await ApiServices()
+          .placeFromCoordinates(widget.lat, widget.lng);
+
+      if (value.results != null && value.results!.isNotEmpty) {
+        final firstResult = value.results!.first;
+
+        setState(() {
+          placeFromCoordinates = value;
+          currentAddress =
+              firstResult.formattedAddress ?? "Address not available";
+        });
+
+        print("Current Address: $currentAddress");
+      } else {
+        setState(() {
+          currentAddress = "Address not found";
+        });
+      }
+    } catch (e) {
+      setState(() {
+        currentAddress = "Failed to fetch address";
+      });
+    }
+  }
+
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    defaultlat = widget.lat;
+    defaultlng = widget.lng;
+    getAddress();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +70,8 @@ class _GoogleMapScreenState extends State<GoogleMapScreen> {
           GoogleMap(
             mapType: MapType.normal,
             initialCameraPosition: CameraPosition(
-              target: LatLng(defaultlat, defaultlng)
+              target: LatLng(defaultlat, defaultlng),
+              zoom: 20
           ),
             onCameraIdle: () async {
               setState(() {

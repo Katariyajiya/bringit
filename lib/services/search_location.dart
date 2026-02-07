@@ -1,6 +1,8 @@
-import 'package:bringit/services/location_permission_handler.dart';
-import 'package:bringit/services/set_Location.dart';
 import 'package:flutter/material.dart';
+import '../apiservices/models/osm_places.dart';
+import '../apiservices/osm_service.dart';
+import '../services/location_permission_handler.dart';
+import 'google_map_screen.dart';
 
 class SearchLocation extends StatefulWidget {
   const SearchLocation({super.key});
@@ -10,66 +12,107 @@ class SearchLocation extends StatefulWidget {
 }
 
 class _SearchLocationState extends State<SearchLocation> {
-  TextEditingController _searchBar = TextEditingController();
+  final TextEditingController _searchController = TextEditingController();
+  List<OsmPlace> places = [];
+  bool isLoading = false;
+
+  void searchPlace(String query) async {
+    if (query.isEmpty) {
+      setState(() {
+        places = [];
+      });
+      return;
+    }
+
+    setState(() {
+      isLoading = true;
+    });
+
+    final result = await OsmService.searchPlace(query);
+
+    setState(() {
+      places = result;
+      isLoading = false;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Center(child: Text("Location")),
+        title: const Text("Search Location"),
         backgroundColor: Colors.grey.shade400,
       ),
       body: Padding(
-        padding: EdgeInsets.only(top: 20,left: 20,right: 20),
+        padding: const EdgeInsets.all(20),
         child: Column(
           children: [
-            TextField(
-              controller: _searchBar,
-              decoration: InputDecoration(
-                hintText: "Search Place"
-              ),
-              onChanged: (String value){
-                print(value.toString());
-                setState(() {
 
-                });
-              },
+            // 🔍 Search Bar
+            TextField(
+              controller: _searchController,
+              decoration: const InputDecoration(
+                hintText: "Search place...",
+                prefixIcon: Icon(Icons.search),
+              ),
+              onChanged: searchPlace,
             ),
-            Visibility(
-              visible: _searchBar.text.isEmpty?false:true,
-              child: Expanded(
-                child: ListView.builder(
-                    itemCount: 5,
-                    itemBuilder: (context,index){
-                      return ListTile(
-                         leading: Icon(Icons.location_on),
-                          title: Text("Place"),
+
+            const SizedBox(height: 10),
+
+            // 🔄 Loading Indicator
+            if (isLoading)
+              const CircularProgressIndicator(),
+
+            // 📍 Search Results
+            Expanded(
+              child: ListView.builder(
+                itemCount: places.length,
+                itemBuilder: (context, index) {
+                  final place = places[index];
+
+                  return ListTile(
+                    leading: const Icon(Icons.location_on),
+                    title: Text(
+                      place.displayName,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => GoogleMapScreen(
+                            lat: place.lat,
+                            lng: place.lon,
+                          ),
+                        ),
                       );
-                    }),
+                    },
+                  );
+                },
               ),
             ),
-            Visibility(
-              visible: _searchBar.text.isEmpty?true:false,
-              child: Container(
-                margin: EdgeInsets.only(top: 20,),
-                child: ElevatedButton(
-                    onPressed: (){
-                      determinePosition().then((value){
-                        Navigator.push(context, MaterialPageRoute(builder: (context)=>SetLocation(lat: value.latitude,lng: value.longitude,)));
-                      }).onError((error,stackTrace){
-                        print("LOCATION ERROR : ${error.toString()}");
-                      });
-                    },
-                    child: Center(
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(Icons.my_location,color: Colors.black,),
-                          Text("CurrentLocation",)
-                        ],
+
+            // 📡 Current Location Button
+            if (_searchController.text.isEmpty)
+              ElevatedButton.icon(
+                onPressed: () {
+                  determinePosition().then((pos) {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => GoogleMapScreen(
+                          lat: pos.latitude,
+                          lng: pos.longitude,
+                        ),
                       ),
-                    )),
+                    );
+                  });
+                },
+                icon: const Icon(Icons.my_location),
+                label: const Text("Use Current Location"),
               ),
-            )
           ],
         ),
       ),
