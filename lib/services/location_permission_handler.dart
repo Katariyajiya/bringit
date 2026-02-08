@@ -2,7 +2,7 @@ import 'package:geolocator/geolocator.dart';
 
 /// Determine the current position of the device.
 ///
-/// When the location services are not enabled or permissions
+/// When the location fservices are not enabled or permissions
 /// are denied the `Future` will return an error.
 Future<Position> determinePosition() async {
 
@@ -11,13 +11,13 @@ Future<Position> determinePosition() async {
   bool serviceEnabled;
   LocationPermission permission;
 
-  // Test if location services are enabled.
+  // Test if location fservices are enabled.
   serviceEnabled = await _geolocatorPlatform.isLocationServiceEnabled();
   if (!serviceEnabled) {
-    // Location services are not enabled don't continue
+    // Location fservices are not enabled don't continue
     // accessing the position and request users of the
-    // App to enable the location services.
-    return Future.error('Location services are disabled.');
+    // App to enable the location fservices.
+    return Future.error('Location fservices are disabled.');
   }
 
   permission = await _geolocatorPlatform.checkPermission();

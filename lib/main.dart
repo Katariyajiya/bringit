@@ -9,15 +9,20 @@ import 'package:bringit/services/google_map_screen.dart';
 import 'package:bringit/services/map_page.dart';
 import 'package:bringit/services/search_location.dart';
 import 'package:bringit/services/set_Location.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
 import 'features/auth/firebase_options.dart';
+import 'firebase/fpages/todo_screen.dart';
 
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,);
+  FirebaseFirestore.instance.settings = const Settings(
+    persistenceEnabled: true,
+  );
   runApp(const MyApp());
 }
 
@@ -33,7 +38,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
        // colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home:SearchLocation(),
+      home:TodoScreen(),
     );
   }
 }
