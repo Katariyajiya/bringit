@@ -13,8 +13,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
+import 'db_services/pages/datashowpage.dart';
 import 'features/auth/firebase_options.dart';
-import 'firebase/fpages/todo_screen.dart';
 
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
@@ -38,7 +38,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
        // colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home:TodoScreen(),
+      home:Onboarding(),
     );
   }
 }

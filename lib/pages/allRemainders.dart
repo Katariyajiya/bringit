@@ -1,6 +1,8 @@
+import 'package:bringit/db_services/services/db_services.dart';
 import 'package:flutter/material.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
 
+import '../db_services/model/remainder.dart';
 import '../helper/backButton.dart';
 import '../helper/bottombar.dart';
 
@@ -12,6 +14,11 @@ class Allremainders extends StatefulWidget {
 }
 
 class _AllremaindersState extends State<Allremainders> {
+
+  DbServices _services = DbServices();
+
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -242,155 +249,133 @@ class _AllremaindersState extends State<Allremainders> {
           SizedBox(height: MediaQuery.sizeOf(context).width*0.05,),
 
           Expanded(
-            child: ListView.builder(
-              padding: const EdgeInsets.symmetric(horizontal: 20,vertical: 10),
-              itemCount: 6, // number of tasks
-              itemBuilder: (context, index) {
-                return  Container(
-                  width: MediaQuery.sizeOf(context).width/2,
-                  height: MediaQuery.sizeOf(context).height/8,
+            child: StreamBuilder(
+              stream: _services.getTodos(),
+              builder: (context, snapshot) {
 
-                  margin: const EdgeInsets.only(bottom: 15),
-                  padding: const EdgeInsets.only(left: 18,right: 18,top: 15,bottom: 4),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(15),
-                    border: Border.all(
-                        color: Colors.black26,
-                        width: 0.2
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.15),
-                        blurRadius: 4,
-                        offset: Offset(0, 2),
-                        spreadRadius: 1,
-                      ),
-                    ],
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: const [
-                          Expanded(
-                            child: Text(
-                              'Lunch with emma',
-                              style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w500,
-                                  fontFamily: "Poppins"
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+
+                if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
+                  return const Center(child: Text("No reminders yet"));
+                }
+
+                final reminders = snapshot.data!.docs;
+
+
+                return ListView.builder(
+                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                  itemCount: reminders.length,
+                  itemBuilder: (context, index) {
+
+                    final reminder =
+                    reminders[index].data() as Remainder;
+
+                    final doc = reminders[index];
+                    final todoId = doc.id;
+
+                    final date = reminder.notify_after.toDate();
+
+                    return GestureDetector(
+
+                      onLongPress: () async {
+                        final shouldDelete = await showDialog<bool>(
+                          context: context,
+                          builder: (_) => AlertDialog(
+                            title: const Text("Delete reminder?"),
+                            content: const Text("This action cannot be undone."),
+                            actions: [
+                              TextButton(
+                                onPressed: () => Navigator.pop(context, false),
+                                child: const Text("Cancel"),
+                              ),
+                              TextButton(
+                                onPressed: () => Navigator.pop(context, true),
+                                child: const Text("Delete"),
+                              ),
+                            ],
+                          ),
+                        );
+
+                        if (shouldDelete == true) {
+                          _services.deleteTodo(todoId);
+                        }
+                      },
+
+                      child: Container(
+                        height: MediaQuery.sizeOf(context).height / 8,
+                        margin: const EdgeInsets.only(bottom: 15),
+                        padding: const EdgeInsets.fromLTRB(18, 15, 18, 4),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(15),
+                          border: Border.all(color: Colors.black26, width: 0.2),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.15),
+                              blurRadius: 4,
+                              offset: const Offset(0, 2),
+                            ),
+                          ],
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    reminder.title,
+                                    style: const TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w500,
+                                      fontFamily: "Poppins",
+                                    ),
+                                  ),
+                                ),
+                                Icon(
+                                  reminder.triggered
+                                      ? Icons.check_circle
+                                      : Icons.radio_button_unchecked,
+                                  color: const Color(0xFF33C37C),
+                                  size: 20,
+                                ),
+                              ],
+                            ),
+
+                            const SizedBox(height: 4),
+
+                            Text(
+                              "${reminder.location.latitude.toStringAsFixed(4)}, "
+                                  "${reminder.location.longitude.toStringAsFixed(4)}",
+                              style: const TextStyle(
+                                color: Colors.grey,
+                                fontSize: 13,
+                                fontFamily: "Poppins",
                               ),
                             ),
-                          ),
-                          Icon(
-                            Icons.radio_button_unchecked,
-                            color: Color(0xFF33C37C),
-                            size: 20,
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: MediaQuery.sizeOf(context).height*0.002),
-                      const Text(
-                        'pheonix citadel',
-                        style: TextStyle(
-                            color: Colors.grey,
-                            fontSize: 13,
-                            fontFamily: "Poppins"
+
+                            const Divider(height: 12, thickness: 0.5),
+
+                            Text(
+                              "${date.day}/${date.month}/${date.year}  "
+                                  "${date.hour}:${date.minute.toString().padLeft(2, '0')}",
+                              style: const TextStyle(
+                                color: Colors.grey,
+                                fontSize: 13,
+                                fontFamily: "Poppins",
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                      SizedBox(height: MediaQuery.sizeOf(context).height*0.009),
-                      const Divider(height: 1,thickness: 0.5,),
-                      SizedBox(height: MediaQuery.sizeOf(context).height*0.007),
-                      const Text(
-                        'Tuesday 11:00–12:00',
-                        style: TextStyle(
-                            color: Colors.grey,
-                            fontSize: 13,
-                            fontFamily: "Poppins"
-                        ),
-                      ),
-                    ],
-                  ),
+                    );
+                  },
                 );
               },
             ),
           ),
-
-          // Expanded(
-          //   child: ListView(
-          //     children: [
-          //       Container(
-          //         width: MediaQuery.sizeOf(context).width/2,
-          //         height: MediaQuery.sizeOf(context).height/8,
-          //
-          //         margin: const EdgeInsets.only(bottom: 15),
-          //         padding: const EdgeInsets.only(left: 18,right: 18,top: 15,bottom: 4),
-          //         decoration: BoxDecoration(
-          //           color: Colors.white,
-          //           borderRadius: BorderRadius.circular(15),
-          //           border: Border.all(
-          //               color: Colors.black26,
-          //               width: 0.2
-          //           ),
-          //           boxShadow: [
-          //             BoxShadow(
-          //               color: Colors.black.withOpacity(0.15),
-          //               blurRadius: 4,
-          //               offset: Offset(0, 2),
-          //               spreadRadius: 1,
-          //             ),
-          //           ],
-          //         ),
-          //         child: Column(
-          //           crossAxisAlignment: CrossAxisAlignment.start,
-          //           children: [
-          //             Row(
-          //               children: const [
-          //                 Expanded(
-          //                   child: Text(
-          //                     'Lunch with emma',
-          //                     style: TextStyle(
-          //                         fontSize: 16,
-          //                         fontWeight: FontWeight.w500,
-          //                         fontFamily: "Poppins"
-          //                     ),
-          //                   ),
-          //                 ),
-          //                 Icon(
-          //                   Icons.radio_button_unchecked,
-          //                   color: Color(0xFF33C37C),
-          //                   size: 20,
-          //                 ),
-          //               ],
-          //             ),
-          //             SizedBox(height: MediaQuery.sizeOf(context).height*0.002),
-          //             const Text(
-          //               'pheonix citadel',
-          //               style: TextStyle(
-          //                   color: Colors.grey,
-          //                   fontSize: 13,
-          //                   fontFamily: "Poppins"
-          //               ),
-          //             ),
-          //             SizedBox(height: MediaQuery.sizeOf(context).height*0.009),
-          //             const Divider(height: 1,thickness: 0.5,),
-          //             SizedBox(height: MediaQuery.sizeOf(context).height*0.007),
-          //             const Text(
-          //               'Tuesday 11:00–12:00',
-          //               style: TextStyle(
-          //                   color: Colors.grey,
-          //                   fontSize: 13,
-          //                   fontFamily: "Poppins"
-          //               ),
-          //             ),
-          //           ],
-          //         ),
-          //       ),
-          //
-          //     ],
-          //   ),
-          // )
         ],
       ),
     );

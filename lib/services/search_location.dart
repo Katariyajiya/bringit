@@ -78,8 +78,8 @@ class _SearchLocationState extends State<SearchLocation> {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    onTap: () {
-                      Navigator.push(
+                    onTap: () async {
+                      final result = await Navigator.push(
                         context,
                         MaterialPageRoute(
                           builder: (_) => GoogleMapScreen(
@@ -88,8 +88,14 @@ class _SearchLocationState extends State<SearchLocation> {
                           ),
                         ),
                       );
+
+                      if (result != null) {
+                        Navigator.pop(context, result);
+                      }
                     },
+
                   );
+
                 },
               ),
             ),
@@ -97,18 +103,22 @@ class _SearchLocationState extends State<SearchLocation> {
             // 📡 Current Location Button
             if (_searchController.text.isEmpty)
               ElevatedButton.icon(
-                onPressed: () {
-                  determinePosition().then((pos) {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => GoogleMapScreen(
-                          lat: pos.latitude,
-                          lng: pos.longitude,
-                        ),
+                onPressed: () async {
+                  final pos = await determinePosition();
+
+                  final result = await Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => GoogleMapScreen(
+                        lat: pos.latitude,
+                        lng: pos.longitude,
                       ),
-                    );
-                  });
+                    ),
+                  );
+
+                  if (result != null) {
+                    Navigator.pop(context, result);
+                  }
                 },
                 icon: const Icon(Icons.my_location),
                 label: const Text("Use Current Location"),

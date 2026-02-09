@@ -1,6 +1,10 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
+import '../db_services/model/remainder.dart';
+import '../db_services/services/db_services.dart';
 import '../helper/backButton.dart';
+import '../services/search_location.dart';
 import 'allRemainders.dart';
 
 class Addtask extends StatefulWidget {
@@ -11,10 +15,18 @@ class Addtask extends StatefulWidget {
 }
 
 class _AddtaskState extends State<Addtask> {
+  final TextEditingController _titleController = TextEditingController();
+
+  DateTime? _selectedDateTime;
+  GeoPoint? _selectedLocation;
+
+  final DbServices _databaseService = DbServices();
+
   @override
   Widget build(BuildContext context) {
-    TextEditingController textController= TextEditingController();
+
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       backgroundColor: Colors.white,
       body: Column(
         children: [
@@ -48,7 +60,7 @@ class _AddtaskState extends State<Addtask> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   TextField(
-                    controller:textController,
+                    controller:_titleController,
                     decoration: const InputDecoration(
                       isCollapsed: true,
                       border: InputBorder.none,
@@ -85,18 +97,31 @@ class _AddtaskState extends State<Addtask> {
             ),
           ),
           SizedBox(height: MediaQuery.sizeOf(context).height/80,),
-          _SmallField(
-            label: 'Time',
-            icon: Icons.calendar_month_outlined,
+          GestureDetector(
+            onTap: _pickDateTime,
+            child: _SmallField(
+              label: _selectedDateTime == null
+                  ? 'Time'
+                  : _selectedDateTime.toString(),
+              icon: Icons.calendar_month_outlined,
+            ),
           ),
+
 
           SizedBox(height: MediaQuery.sizeOf(context).height/80),
 
 
-          _SmallField(
-            label: 'Place',
-            icon: Icons.location_on_outlined,
+          GestureDetector(
+            onTap: _pickLocation,
+            child: _SmallField(
+              label: _selectedLocation == null
+                  ? 'Place'
+                  : '${_selectedLocation!.latitude.toStringAsFixed(5)}, '
+                  '${_selectedLocation!.longitude.toStringAsFixed(5)}',
+              icon: Icons.location_on_outlined,
+            ),
           ),
+
 
           SizedBox(height: MediaQuery.sizeOf(context).height/60,),
 
@@ -179,11 +204,7 @@ class _AddtaskState extends State<Addtask> {
                       backgroundColor: Colors.black,
                       foregroundColor: Colors.white,
                     ),
-                    onPressed: ()=> Navigator.push(
-                                    context,
-                                      MaterialPageRoute(builder: (context) => Allremainders()),
-                                    ),
-
+                    onPressed: _saveReminder,
                     child: const Text(
                       'Save',
                       style: TextStyle(
@@ -202,6 +223,77 @@ class _AddtaskState extends State<Addtask> {
       ),
     );
   }
+  Future<void> _pickDateTime() async {
+    final date = await showDatePicker(
+      context: context,
+      firstDate: DateTime.now(),
+      lastDate: DateTime(2100),
+      initialDate: DateTime.now(),
+    );
+
+    if (date == null) return;
+
+    final time = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.now(),
+    );
+
+    if (time == null) return;
+
+    setState(() {
+      _selectedDateTime = DateTime(
+        date.year,
+        date.month,
+        date.day,
+        time.hour,
+        time.minute,
+      );
+    });
+  }
+  Future<void> _pickLocation() async {
+    final result = await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const SearchLocation()),
+    );
+
+    if (result != null && mounted) {
+      setState(() {
+        _selectedLocation = GeoPoint(
+          result['lat'],
+          result['lng'],
+        );
+      });
+    }
+  }
+
+
+  void _saveReminder() {
+    if (_titleController.text.isEmpty ||
+        _selectedDateTime == null ||
+        _selectedLocation == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please fill all fields')),
+      );
+      return;
+    }
+
+    final remainder = Remainder(
+      title: _titleController.text.trim(),
+      location: _selectedLocation!,
+      notify_after: Timestamp.fromDate(_selectedDateTime!),
+      active: true,
+      triggered: false,
+    );
+
+    _databaseService.addTodo(remainder);
+
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (_) => Allremainders()),
+    );
+  }
+
+
 }
 
 class _SmallField extends StatelessWidget {

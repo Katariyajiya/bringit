@@ -114,6 +114,16 @@ class _GoogleMapScreenState extends State<GoogleMapScreen> {
           ],
         ),
       ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () {
+          Navigator.pop(context, {
+            'lat': defaultlat,
+            'lng': defaultlng,
+          });
+        },
+        label: const Text("Save Location"),
+        icon: const Icon(Icons.check),
+      ),
     );
   }
 }
