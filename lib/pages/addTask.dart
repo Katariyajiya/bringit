@@ -229,6 +229,21 @@ class _AddtaskState extends State<Addtask> {
       firstDate: DateTime.now(),
       lastDate: DateTime(2100),
       initialDate: DateTime.now(),
+
+        builder: (context, child) {
+          return Theme(
+            data: ThemeData.dark().copyWith(
+              colorScheme: ColorScheme.dark(
+                primary: Colors.teal,
+                onPrimary: Colors.white,
+                surface: Colors.grey[900]!,
+                onSurface: Colors.white,
+              ),
+            ),
+            child: child!,
+          );
+        }
+
     );
 
     if (date == null) return;
@@ -236,6 +251,20 @@ class _AddtaskState extends State<Addtask> {
     final time = await showTimePicker(
       context: context,
       initialTime: TimeOfDay.now(),
+
+        builder: (context, child) {
+          return Theme(
+            data: ThemeData.dark().copyWith(
+              colorScheme: ColorScheme.dark(
+                primary: Colors.teal,
+                onPrimary: Colors.white,
+                surface: Colors.grey[900]!,
+                onSurface: Colors.white,
+              ),
+            ),
+            child: child!,
+          );
+        }
     );
 
     if (time == null) return;

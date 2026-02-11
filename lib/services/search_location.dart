@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../apiservices/models/osm_places.dart';
 import '../apiservices/osm_service.dart';
+import '../helper/backButton.dart';
 import '../services/location_permission_handler.dart';
 import 'google_map_screen.dart';
 
@@ -39,9 +40,29 @@ class _SearchLocationState extends State<SearchLocation> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
-        title: const Text("Search Location"),
-        backgroundColor: Colors.grey.shade400,
+        backgroundColor: Colors.white,
+        automaticallyImplyLeading: false,
+        // leading: Padding(
+        //   padding: EdgeInsets.only(top: 5,left: 20),
+        //   child: Align(
+        //       alignment: Alignment.topLeft,
+        //       child: Backbutton()),
+        // ),
+        title: Align(
+          alignment: Alignment.topLeft,
+          child: Text(
+            "BringIt",
+            style: TextStyle(
+                color:Colors.black,
+                fontFamily: 'Poppins',
+                fontSize: 30,
+                fontWeight: FontWeight.w800
+
+            ),
+          ),
+        ),
       ),
       body: Padding(
         padding: const EdgeInsets.all(20),
@@ -54,7 +75,15 @@ class _SearchLocationState extends State<SearchLocation> {
               decoration: const InputDecoration(
                 hintText: "Search place...",
                 prefixIcon: Icon(Icons.search),
+                iconColor: Colors.black54,
+               // focusedBorder: Ou
               ),
+              style: TextStyle(
+                fontWeight: FontWeight.w500,
+                fontFamily: 'Poppins',
+                fontSize: 16
+              ),
+
               onChanged: searchPlace,
             ),
 
@@ -62,7 +91,7 @@ class _SearchLocationState extends State<SearchLocation> {
 
             // 🔄 Loading Indicator
             if (isLoading)
-              const CircularProgressIndicator(),
+              const CircularProgressIndicator(color: Colors.black54,),
 
             // 📍 Search Results
             Expanded(
@@ -103,6 +132,16 @@ class _SearchLocationState extends State<SearchLocation> {
             // 📡 Current Location Button
             if (_searchController.text.isEmpty)
               ElevatedButton.icon(
+                style: ElevatedButton.styleFrom(
+                  minimumSize: const Size(170, 50),
+                  backgroundColor: Colors.grey.shade200,   // button background
+                  foregroundColor: Colors.black,    // text/icon color
+                  elevation: 3,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+
+                ),
                 onPressed: () async {
                   final pos = await determinePosition();
 
@@ -120,8 +159,16 @@ class _SearchLocationState extends State<SearchLocation> {
                     Navigator.pop(context, result);
                   }
                 },
-                icon: const Icon(Icons.my_location),
-                label: const Text("Use Current Location"),
+                icon: const Icon(Icons.my_location,size: 20,color: Colors.blue,),
+                label: const Text("Use Current Location",
+                  style: TextStyle(
+                      color:Colors.black,
+                      fontFamily: 'Poppins',
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600
+
+                  ),
+                ),
               ),
           ],
         ),

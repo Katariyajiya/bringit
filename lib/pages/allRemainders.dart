@@ -1,4 +1,5 @@
 import 'package:bringit/db_services/services/db_services.dart';
+import 'package:bringit/pages/addTask.dart';
 import 'package:flutter/material.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
 
@@ -67,14 +68,17 @@ class _AllremaindersState extends State<Allremainders> {
                   ),
                 ),
                 const SizedBox(width: 16),
-                Container(
-                  height: 44,
-                  width: 44,
-                  decoration: BoxDecoration(
-                    color: Colors.black,
-                    borderRadius: BorderRadius.circular(14),
+                GestureDetector(
+                  onTap: ()=>Navigator.push(context, MaterialPageRoute(builder: (context)=>Addtask())),
+                  child: Container(
+                    height: 44,
+                    width: 44,
+                    decoration: BoxDecoration(
+                      color: Colors.black,
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: const Icon(Icons.add, color: Colors.white,size: 30,),
                   ),
-                  child: const Icon(Icons.add, color: Colors.white,size: 30,),
                 ),
               ],
             ),
@@ -332,6 +336,8 @@ class _AllremaindersState extends State<Allremainders> {
                                       fontWeight: FontWeight.w500,
                                       fontFamily: "Poppins",
                                     ),
+                                    maxLines: 1,
+                                   // softWrap: true,
                                   ),
                                 ),
                                 Icon(

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 import '../apiservices/osm_service.dart';
+import '../helper/backButton.dart';
 
 class GoogleMapScreen extends StatefulWidget {
   final lat,lng;
@@ -61,8 +62,26 @@ class _GoogleMapScreenState extends State<GoogleMapScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.grey,
-        title: Center(child:Text("Current Location")
+        backgroundColor: Colors.white,
+        automaticallyImplyLeading: false,
+        leading: Padding(
+          padding: EdgeInsets.only(top: 5,left: 20),
+          child: Align(
+              alignment: Alignment.topLeft,
+              child: Backbutton()),
+        ),
+        title: Align(
+          alignment: Alignment.topRight,
+          child: Text(
+            "BringIt",
+            style: TextStyle(
+                color:Colors.black,
+                fontFamily: 'Poppins',
+                fontSize: 22,
+                fontWeight: FontWeight.w800
+
+            ),
+          ),
         ),
       ),
       body: Stack(
@@ -100,30 +119,75 @@ class _GoogleMapScreenState extends State<GoogleMapScreen> {
         ],
       ),
       bottomSheet: Container(
-        color: Colors.grey.shade400,
+        //color: Colors.grey.shade50,
         padding: EdgeInsets.only(top: 20,bottom: 30,left: 20,right: 20),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+        height: 160,
+        decoration: BoxDecoration(
+            color: Colors.grey.shade50,
+          border: Border.all(color: Colors.black26),
+            borderRadius: BorderRadius.only(topRight: Radius.circular(12),topLeft: Radius.circular(12)),
+        ),
+        child: Column(
           children: [
-            Icon(Icons.location_on),
-            Expanded(
-              child: Text(currentAddress,
-                style: TextStyle(fontSize: 18),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.my_location,color: Colors.blue.shade600, size: 20,),
+                SizedBox(width: 10,),
+                Expanded(
+                  child: Text(currentAddress,softWrap: true,maxLines: 2,
+                    style: TextStyle(
+                        color: Colors.black,
+                        fontFamily: 'Poppins',
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500
+                    ),
+                  ),
+                )
+              ],
+            ),
+            SizedBox(height: 15,),
+            FloatingActionButton.extended(
+              onPressed: () {
+                Navigator.pop(context, {
+                  'lat': defaultlat,
+                  'lng': defaultlng,
+                });
+              },
+              label: const Text("Save Location",
+                style: TextStyle(
+                    color: Colors.white,
+                    fontFamily: 'Poppins',
+                    fontSize: 15,
+                    fontWeight: FontWeight.w500
+                ),
               ),
-            )
+              // foregroundColor: Colors.black,
+              backgroundColor: Colors.black,
+              // icon: const Icon(Icons.check),
+            ),
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () {
-          Navigator.pop(context, {
-            'lat': defaultlat,
-            'lng': defaultlng,
-          });
-        },
-        label: const Text("Save Location"),
-        icon: const Icon(Icons.check),
-      ),
+      // floatingActionButton: FloatingActionButton.extended(
+      //   onPressed: () {
+      //     Navigator.pop(context, {
+      //       'lat': defaultlat,
+      //       'lng': defaultlng,
+      //     });
+      //   },
+      //   label: const Text("Save Location",
+      //     style: TextStyle(
+      //       color: Colors.white,
+      //       fontFamily: 'Poppins',
+      //       fontSize: 15,
+      //       fontWeight: FontWeight.w500
+      //     ),
+      //   ),
+      //  // foregroundColor: Colors.black,
+      //   backgroundColor: Colors.black,
+      //  // icon: const Icon(Icons.check),
+      // ),
     );
   }
 }

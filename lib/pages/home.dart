@@ -1,9 +1,13 @@
+import 'package:awesome_notifications/awesome_notifications.dart';
 import 'package:bringit/pages/login.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 import '../helper/bottombar.dart';
+import '../services/location_remainder.dart';
 import 'addTask.dart';
 
 class Home extends StatefulWidget {
@@ -16,6 +20,7 @@ class Home extends StatefulWidget {
 class _HomeState extends State<Home> {
   FirebaseAuth auth = FirebaseAuth.instance;
 
+
   void logout() async{
     try {
       await auth.signOut();
@@ -26,6 +31,22 @@ class _HomeState extends State<Home> {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(e.toString())));
     }
+  }
+
+@override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    requestLocationPermission();
+
+    AwesomeNotifications().isNotificationAllowed().then((isAllowed) {
+      if (!isAllowed) {
+        AwesomeNotifications().requestPermissionToSendNotifications();
+      }
+    });
+
+    LocationReminderListener.start();
+
   }
 
   @override
@@ -187,6 +208,7 @@ class _HomeState extends State<Home> {
               width: 50,
               height: 60,
               child: ElevatedButton(
+
                 style: ElevatedButton.styleFrom(
                   overlayColor: Colors.grey.withOpacity(0.2),
                   shape: const CircleBorder(
@@ -201,7 +223,16 @@ class _HomeState extends State<Home> {
                   padding: EdgeInsets.zero,
                 ),
                // onPressed: () => Navigator.pop(context),
-                onPressed: () {},
+                onPressed: () {
+                  AwesomeNotifications().createNotification(
+                    content: NotificationContent(
+                      id: 1,
+                      channelKey:  "basic_channel",
+                      title: "Hey You Reached your Location",
+                      body: "Complete your tasks now",
+                    ),
+                  );
+                },
                 child: Center(
                   child:  Image.asset("assets/images/bell.png",scale: 2.5,),
                 ),
@@ -214,4 +245,17 @@ class _HomeState extends State<Home> {
       ),
     );
   }
+
+  Future<void> requestLocationPermission() async {
+    LocationPermission permission = await Geolocator.checkPermission();
+
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+    }
+
+    if (permission == LocationPermission.deniedForever) {
+      openAppSettings();
+    }
+  }
+
 }
