@@ -287,16 +287,37 @@ class _AllremaindersState extends State<Allremainders> {
                         final shouldDelete = await showDialog<bool>(
                           context: context,
                           builder: (_) => AlertDialog(
-                            title: const Text("Delete reminder?"),
-                            content: const Text("This action cannot be undone."),
+                            title: const Text("Delete reminder?",style:
+                            TextStyle(
+                                fontFamily: 'Poppins',
+                                fontSize: 18,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.red),),
+                            content: const Text("This action cannot be undone.",style:
+                            TextStyle(
+                                fontFamily: 'Poppins',
+                                fontSize: 12,
+                                fontWeight: FontWeight.w400,
+                                color: Colors.black),),
+                            backgroundColor: Colors.white,
                             actions: [
                               TextButton(
                                 onPressed: () => Navigator.pop(context, false),
-                                child: const Text("Cancel"),
+                                child: const Text("Cancel",style:
+                                TextStyle(
+                                  fontFamily: 'Poppins',
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w600,
+                                    color: Colors.black),),
                               ),
                               TextButton(
                                 onPressed: () => Navigator.pop(context, true),
-                                child: const Text("Delete"),
+                                child: const Text("Delete",style:
+                                TextStyle(
+                                    fontFamily: 'Poppins',
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w600,
+                                    color: Colors.black),),
                               ),
                             ],
                           ),

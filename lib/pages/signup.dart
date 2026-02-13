@@ -1,4 +1,5 @@
 import 'package:bringit/pages/login.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
@@ -23,24 +24,39 @@ class _SignupState extends State<Signup> {
   FirebaseAuth auth = FirebaseAuth.instance;
   bool loading = false;
 
-  void registerNow() async{
+  void registerNow() async {
     setState(() {
       loading = true;
     });
-    try{
-      await auth.createUserWithEmailAndPassword(email: email.text, password: password.text);
-      Navigator.push(context, MaterialPageRoute(builder:(context) => Home()));
-    }
-    catch(e){
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text(e.toString())));
-    }finally{
+
+    try {
+      UserCredential userCredential =
+      await auth.createUserWithEmailAndPassword(
+        email: email.text.trim(),
+        password: password.text.trim(),
+      );
+
+      String uid = userCredential.user!.uid;
+
+      await FirebaseFirestore.instance.collection('User').doc(uid).set({
+        "Name": name.text.trim(),
+        "Email": email.text.trim(),
+        "Image": "",
+        "createdAt": Timestamp.now(),
+      });
+
+      Navigator.pushReplacement(
+          context, MaterialPageRoute(builder: (context) => Home()));
+    } catch (e) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.toString())));
+    } finally {
       setState(() {
         loading = false;
       });
     }
-
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -224,10 +240,10 @@ class _SignupState extends State<Signup> {
                   ),
                 ),
             
-                SizedBox(height: MediaQuery.sizeOf(context).height/40,),
+                SizedBox(height: MediaQuery.sizeOf(context).height/15,),
                 Center(child: GestureDetector(
                     onTap: ()=> registerNow(),
-                    child: Custombutton(text: "Sign in"))),
+                    child: Custombutton(text: "Sign Up"))),
                 SizedBox(height: MediaQuery.sizeOf(context).height/40,),
                 Center(
                   child: Row(

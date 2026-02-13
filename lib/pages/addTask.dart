@@ -181,7 +181,7 @@ class _AddtaskState extends State<Addtask> {
                         borderRadius: BorderRadius.circular(10),
                       ),
                     ),
-                    onPressed: () {},
+                    onPressed: ()=>Navigator.pop(context),
                     child: const Text(
                       'Cancel',
                       style: TextStyle(

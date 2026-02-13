@@ -1,10 +1,16 @@
+import 'dart:io';
+
 import 'package:bringit/helper/bottombar.dart';
 import 'package:bringit/pages/home.dart';
 import 'package:bringit/pages/login.dart';
+import 'package:bringit/pages/signup.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
 
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 
 class Profile extends StatefulWidget {
   const Profile({super.key});
@@ -15,9 +21,83 @@ class Profile extends StatefulWidget {
 
 class _ProfileState extends State<Profile> {
 
+  File? _image;
+  final picker = ImagePicker();
+  bool uploading = false;
+
+  Future pickImage() async {
+    final pickedFile =
+    await picker.pickImage(source: ImageSource.gallery);
+
+    if (pickedFile != null) {
+      setState(() {
+        _image = File(pickedFile.path);
+      });
+
+      uploadImageToFirebase();
+    }
+  }
+
+  Future uploadImageToFirebase() async {
+    if (_image == null) return;
+
+    setState(() {
+      uploading = true;
+    });
+
+    String uid = FirebaseAuth.instance.currentUser!.uid;
+
+    Reference ref =
+    FirebaseStorage.instance.ref().child("profileImages/$uid.jpg");
+
+    await ref.putFile(_image!);
+
+    String imageUrl = await ref.getDownloadURL();
+
+    await FirebaseFirestore.instance
+        .collection("User")
+        .doc(uid)
+        .update({
+      "Image": imageUrl,
+    });
+
+    setState(() {
+      uploading = false;
+    });
+
+    fetchUserData(); // refresh profile
+  }
+
+
+
+  User? currentUser = FirebaseAuth.instance.currentUser;
+  Map<String, dynamic>? userData;
+
+  void fetchUserData() async {
+    if (currentUser != null) {
+      DocumentSnapshot snapshot = await FirebaseFirestore.instance
+          .collection('User')
+          .doc(currentUser!.uid)
+          .get();
+
+      if (snapshot.exists) {
+        setState(() {
+          userData = snapshot.data() as Map<String, dynamic>;
+        });
+      }
+    }
+  }
+
   void logout(){
     FirebaseAuth.instance.signOut();
     Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginScreen()));
+  }
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    fetchUserData();
   }
 
   @override
@@ -52,11 +132,25 @@ class _ProfileState extends State<Profile> {
                       color: Colors.white,
                       width: 6
                     ),
-                    image: DecorationImage(image: AssetImage('assets/images/sweet.png'),fit: BoxFit.cover)
+    ),
+                   child: GestureDetector(
+                      onTap: pickImage,
+                      child: CircleAvatar(
+                        radius: 50,
+                        backgroundImage: userData?["Image"] != null &&
+                            userData!["Image"] != ""
+                            ? NetworkImage(userData!["Image"])
+                            : null,
+                        child: userData?["Image"] == null ||
+                            userData!["Image"] == ""
+                            ? Icon(Icons.person, size: 50)
+                            : null,
+                      ),
+                    ),
+
                   ),
 
                 ),
-              ),
               Positioned(
                 top: MediaQuery.sizeOf(context).height/12 ,
                 left: MediaQuery.sizeOf(context).width/15,
@@ -96,7 +190,7 @@ class _ProfileState extends State<Profile> {
         child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text("Sophia",
+          Text( userData?["Name"] ?? "",
             style: TextStyle(
               color: Colors.black,
               fontFamily: "Poppins",
@@ -104,7 +198,7 @@ class _ProfileState extends State<Profile> {
               fontSize: 20,
             ),
           ),
-          Text("Sophia@gmail.com",
+          Text( userData?["Email"] ?? "",
             style: TextStyle(
               color: Colors.black,
               fontFamily: "Poppins",

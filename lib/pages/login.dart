@@ -41,6 +41,7 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void continueWithGoogle() async{
+    print("continue with google clicked");
       String webClientId="992046831494-rpefq5cisu1o9tbp6cqr58mons4k71tl.apps.googleusercontent.com";
       try{
         GoogleSignIn signIn = GoogleSignIn.instance;
@@ -69,7 +70,7 @@ class _LoginScreenState extends State<LoginScreen> {
         });
       }
   }
- 
+
   void resetPassword() async{
     setState(() {
       loading=true;
@@ -272,42 +273,39 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(height: 24),
             
                 // Google button
-                GestureDetector(
-                  onTap:  ()=> continueWithGoogle(),
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: OutlinedButton(
-                      onPressed: () {},
-                      style: OutlinedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                        side: BorderSide(color: Colors.black),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        backgroundColor: Colors.white,
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton(
+                    onPressed: ()=> continueWithGoogle(),
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      side: BorderSide(color: Colors.black),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
                       ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          // Replace with Image.asset('assets/google_logo.png', height: 20)
-                         Container(
-                             height: MediaQuery.sizeOf(context).height/40,
-                             width:  MediaQuery.sizeOf(context).height/40,
-                             child: Image.asset("assets/icons/google.png")),
-                          SizedBox(width: 10),
-                          Text(
-                            'Continue with Google',
-                            style: TextStyle(
-                                  color:Colors.black,
-                                  fontFamily: 'Poppins',
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w500
-            
-                            ),
+                      backgroundColor: Colors.white,
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        // Replace with Image.asset('assets/google_logo.png', height: 20)
+                       Container(
+                           height: MediaQuery.sizeOf(context).height/40,
+                           width:  MediaQuery.sizeOf(context).height/40,
+                           child: Image.asset("assets/icons/google.png")),
+                        SizedBox(width: 10),
+                        Text(
+                          'Continue with Google',
+                          style: TextStyle(
+                                color:Colors.black,
+                                fontFamily: 'Poppins',
+                                fontSize: 16,
+                                fontWeight: FontWeight.w500
+
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
