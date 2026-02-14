@@ -146,7 +146,7 @@ class _GoogleMapScreenState extends State<GoogleMapScreen> {
                 )
               ],
             ),
-            SizedBox(height: 15,),
+            SizedBox(height: 6,),
             FloatingActionButton.extended(
               onPressed: () {
                 Navigator.pop(context, {
@@ -158,7 +158,7 @@ class _GoogleMapScreenState extends State<GoogleMapScreen> {
                 style: TextStyle(
                     color: Colors.white,
                     fontFamily: 'Poppins',
-                    fontSize: 15,
+                    fontSize: 14,
                     fontWeight: FontWeight.w500
                 ),
               ),
