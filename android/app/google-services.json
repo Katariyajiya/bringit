@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "992046831494",
+    "project_id": "bringit-2026",
+    "storage_bucket": "bringit-2026.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:992046831494:android:4912968757f601a68ffe07",
+        "android_client_info": {
+          "package_name": "com.example.bringit"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "992046831494-4tqjr0gemtdeuedao3kshi0ap7fhtucd.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.bringit",
+            "certificate_hash": "0eaa6649e10b649f5be6c933282f2dbf74d21bce"
+          }
+        },
+        {
+          "client_id": "992046831494-rpefq5cisu1o9tbp6cqr58mons4k71tl.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBxK8EmDW29GZYPccO3lRBZsm0GhPDN6h8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "992046831494-rpefq5cisu1o9tbp6cqr58mons4k71tl.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "992046831494-nseg31f73f3d1o8nr371no1hn271hfqp.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.bringit"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
