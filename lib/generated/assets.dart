@@ -14,10 +14,7 @@ class Assets {
   static const String iconsBack = 'assets/icons/back.png';
   static const String iconsBringItLogo = 'assets/icons/bringItLogo.png';
   static const String iconsEmail1 = 'assets/icons/email1.png';
-  static const String iconsFicon = 'assets/icons/ficon.png';
-  static const String iconsFinalIc = 'assets/icons/final_ic.png';
   static const String iconsGoogle = 'assets/icons/google.png';
-  static const String iconsIcon1 = 'assets/icons/icon1.png';
   static const String iconsPassword = 'assets/icons/password.png';
   static const String iconsPassword1 = 'assets/icons/password1.png';
   static const String iconsUser = 'assets/icons/user.png';
