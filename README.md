@@ -1,203 +1,154 @@
-### authentication - > gmail done , google remaining
+![BringIt Banner](docs/bringit/cover.png)
 
+<h1 align="center">BringIt</h1>
 
-# BringIt – Location-Based Reminder App
+<p align="center">
+  Location-Based Reminder Application
+</p>
 
-BringIt is a smart location-based reminder application built with Flutter and Firebase that helps users remember tasks when they reach a specific place, not at a specific time.
+<p align="center">
+  Flutter • Dart • Firebase • Google Maps • Geofencing
+</p>
 
-Designed to solve real-life problems like forgetting to buy items near a store or bring things back home, BringIt uses geofencing and background location tracking to deliver timely reminders.
+---
 
-## 🚀 Features
-### Core Features
+## Overview
 
-- **Location-Based Reminders:** Get notified when you enter a selected location
+BringIt is a cross-platform mobile application that delivers location-triggered reminders using geofencing and local notifications.
 
-- **Smart Geofencing:** Battery-efficient background location monitoring
+Associate a task with a geographic location, define a radius, and receive an alert when you enter the designated area.
 
-- **Google Maps Integration:** Select reminder locations visually on the map
+> “Remind me to pick up rasmalai when I reach Jayanti Sweets.”
 
-- **Reminder List Management:** View, edit, activate, or delete reminders
+## App Design
 
-- **Instant Alerts:** Local notifications with sound when a location is reached
+![Reminder Flow](docs/bringit/reminders.png)
 
-- **Clean UI:** Minimal, distraction-free design
+## Key Features
 
-### Functional Features
+- **Geofencing** — Trigger reminders on geographic boundary entry.
+- **Custom Radius** — Configure proximity thresholds in metres.
+- **Map Integration** — Select locations using Google Maps.
+- **Background Monitoring** — Monitor geofence events subject to OS restrictions.
+- **Local Notifications** — Deliver on-device alerts with sound.
+- **Reminder Management** — Create, edit, activate and delete reminders.
+- **Authentication** — Email and password authentication using Firebase.
+- **Offline Persistence** — Cache reminder data using Cloud Firestore.
 
-- **Radius-Based Triggers:** Set custom distance (meters) for each reminder
+## How It Works
 
-- **Background Execution:** Works even when the app is closed
+![Geofencing Animation](docs/bringit/arrival.svg)
 
-- **Permission-Aware Flow:** Clear handling of location & notification permissions
+1. Create a reminder.
+2. Select a geographic location.
+3. Configure the trigger radius.
+4. Store reminder metadata in Cloud Firestore.
+5. Register the geofence on the device.
+6. Trigger a local notification on geofence entry.
 
-- **Offline-Friendly:** Firestore sync with local persistence
+## UI & UX
 
-## 📁 Project Structure
-```
+### Onboarding
+
+![Onboarding](docs/bringit/welcome.png)
+
+### Authentication & Profile
+
+![Authentication](docs/bringit/account.png)
+
+[Explore all eight screens →](docs/bringit/screens/)
+
+## Technology Stack
+
+| Component | Technology |
+|-----------|------------|
+| Framework | Flutter |
+| Language | Dart |
+| Authentication | Firebase Authentication |
+| Database | Cloud Firestore |
+| Maps | Google Maps SDK |
+| Location Services | Geolocation & Geofencing |
+| Notifications | Local Notifications |
+
+## Project Architecture
+
+The application follows a service-based architecture with separation of UI, data models and business logic.
+
+```text
 lib/
 ├── main.dart
-├── src/
-│   ├── models/
-│   │   └── todo.dart               # Reminder data model
-│   ├── services/
-│   │   ├── auth_service.dart       # Firebase authentication
-│   │   ├── firestore_service.dart  # Firestore CRUD operations
-│   │   ├── geofence_service.dart   # Geofence registration & callbacks
-│   │   ├── location_service.dart   # Location permissions & access
-│   │   └── notification_service.dart # Local notifications
-│   ├── screens/
-│   │   ├── home_screen.dart        # Dashboard / Quick actions
-│   │   ├── add_reminder.dart       # Add reminder screen
-│   │   ├── map_picker.dart         # Google Maps location picker
-│   │   └── reminder_list.dart      # List of reminders
-│   └── widgets/
-│       └── custom_button.dart
+└── src/
+    ├── models/
+    ├── services/
+    │   ├── auth_service.dart
+    │   ├── firestore_service.dart
+    │   ├── geofence_service.dart
+    │   ├── location_service.dart
+    │   └── notification_service.dart
+    ├── screens/
+    └── widgets/
 ```
 
-🛠 Technology Stack
-### Frontend
-- Flutter
-- Dart
+## Database Design
 
-### Backend
-- Firebase Firestore
-- Firebase Authentication
+Cloud Firestore stores reminders in user-specific subcollections.
 
-### APIs & Services
-- Google Maps API
-- Geolocation & Geofencing
-- Local Notifications
-
-## 📊 Firestore Data Model
-### Collection Structure
-```
-users
- └── {uid}
-     └── todos
-         └── {todoId}
-             ├── title: string
-             ├── description: string
-             ├── lat: double
-             ├── lng: double
-             ├── radius: number (meters)
-             ├── active: boolean
-             └── created_at: timestamp
+```text
+users/{uid}/todos/{todoId}
 ```
 
-Each user has a private collection of reminders linked to their Firebase Auth UID.
+| Field | Data Type |
+|-------|-----------|
+| title | String |
+| description | String |
+| lat | Double |
+| lng | Double |
+| radius | Number |
+| active | Boolean |
+| created_at | Timestamp |
 
-## 🔄 App Flow
+## Permissions
 
-- User opens the app
-- Adds a reminder with title and location
-- Reminder data is stored in Firestore
-- App registers a geofence on the device
-- User enters the location radius
-- App triggers a local notification with sound
+- Foreground location access
+- Background location access
+- Notification permission
 
-## 📱 Screens & Navigation
+## Getting Started
 
-### Home / Dashboard
-
-Quick actions (Add Reminder, List, Map/Settings)
-
-### Add Reminder
-
-- Enter title, description, radius
-- Pick location using Google Maps
-
-### Map Picker
-
-- Drop marker or tap to select location
-
-### Reminder List
-
-- View all active/inactive reminders
-
-### Settings (optional)
-
-- Notification sound, radius defaults, permissions
-
-## 🔐 Permissions Used
-
-- Location (Foreground & Background)
-- Notifications
-
-These are required to ensure reminders trigger accurately even when the app is closed.
-
-## 🔧 Setup & Installation
 ### Prerequisites
 
 - Flutter SDK
-- Android Studio / Xcode
-- Firebase Project
-- Google Maps API Key
-- Installation Steps
-- Clone the repository:
+- Android Studio or Xcode
+- Firebase project
+- Google Maps API key
 
-- git clone https://github.com/your-username/bringit.git
+### Installation
 
+```bash
+git clone https://github.com/Katariyajiya/bringit.git
+cd bringit
+flutter pub get
+```
 
-### Navigate to the project:
+### Configuration
 
-- cd bringit
-- Install dependencies:
-- flutter pub get
+- Enable Cloud Firestore and Firebase Authentication.
+- Enable Email/Password authentication.
+- Configure Google Maps SDK credentials.
+- Add `google-services.json` for Android.
+- Add `GoogleService-Info.plist` for iOS.
 
+### Run
 
-### Firebase setup:
+```bash
+flutter run
+```
 
-- Create Firebase project
-- Enable Firestore & Authentication
-- Add google-services.json (Android)
-- Add GoogleService-Info.plist (iOS)
+---
 
-### Run the app:
-
-- flutter run
-
-## 🎯 Use Case Examples
-
-- Remind me to buy milk when I reach the grocery store
-- Alert me to bring documents when I arrive at college
-- Notify me to pick up a parcel near the courier office
-
-## 🚦 Best Practices Implemented
-
-- Separation of concerns (services, models, UI)
-- Reusable widgets
-- Async-safe Firestore operations
-- Permission handling before feature access
-- UX Best Practices
-- Minimal UI with clear actions
-- Location-first reminder logic
-- Background-safe notifications
-- Clear user feedback for permissions
-
-## 🔮 Future Enhancements
-### Features
-
-- Reminder history & analytics
-- Map view with all reminder pins
-Shared reminders
-- Dark mode
-- iOS optimizations
-- Technical Improvements
-- Background task optimization
-- Cloud Functions for analytics
-- Multi-device sync
-- Push notifications via FCM
-
-## 🤝 Contributing
-
-- Follow the existing folder structure
-- Keep UI minimal and consistent
-- Use meaningful commit messages
-- Test geofencing on real devices
-
-## 📄 License
-
-This project is developed for educational and learning purposes.
-You are free to use, modify, and improve it.
-
-## Built with ❤️ using Flutter, Firebase, and modern mobile technologies.
+<p align="center">
+  Designed & Developed by
+  <a href="https://github.com/Katariyajiya">
+    <b>Jiya Katariya</b>
+  </a>
+</p>
