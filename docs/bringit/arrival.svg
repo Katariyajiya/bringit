@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="316" viewBox="0 0 1080 316" role="img" aria-labelledby="title desc">
+  <title id="title">How BringIt triggers an arrival reminder</title>
+  <desc id="desc">A rider travels from home into a circular area around Jayanti Sweets. On entry, a notification says to pick up one kilogram of rasmalai.</desc>
+  <style>
+    text { font-family: 'Helvetica Neue', Arial, sans-serif; fill: #171714 }
+    .waiting { opacity: 0 }
+    .marker { transform-origin: 617px 153px }
+    @media (prefers-reduced-motion: no-preference) {
+      .user { animation: ride 9s linear infinite }
+      .trail { animation: trace 9s linear infinite }
+      .marker { animation: pulse 9s ease-out infinite }
+      .alert { animation: arrive 9s ease-out infinite }
+      .waiting { animation: waiting 9s ease-out infinite }
+      @keyframes ride {
+        0%, 7% {transform:translate(85px,209px)}
+        22% {transform:translate(230px,209px)}
+        32% {transform:translate(230px,112px)}
+        45% {transform:translate(358px,112px)}
+        49% {transform:translate(358px,153px)}
+        69%, 93% {transform:translate(548px,153px); opacity:1}
+        99%, 100% {transform:translate(548px,153px); opacity:0}
+      }
+      @keyframes trace {
+        0%,7% {stroke-dashoffset:602}
+        22% {stroke-dashoffset:457}
+        32% {stroke-dashoffset:360}
+        45% {stroke-dashoffset:232}
+        49% {stroke-dashoffset:191}
+        69%,93% {stroke-dashoffset:1;opacity:1}
+        99%,100% {stroke-dashoffset:1;opacity:0}
+      }
+      @keyframes pulse {
+        0%, 65% {transform:scale(.7);opacity:0}
+        66% {opacity:1}
+        78%, 100% {transform:scale(1.27);opacity:0}
+      }
+      @keyframes waiting {
+        0%,64%,100% {opacity:1}
+        66%,94% {opacity:0}
+      }
+      @keyframes arrive {
+        0%,64% {transform:translateY(6px);opacity:0}
+        69% {transform:translateY(-4px);opacity:1}
+        73%,93% {transform:translateY(0);opacity:1}
+        100% {transform:translateY(6px);opacity:0}
+      }
+    }
+  </style>
+  <!-- A schematic city grid. The circle marks the saved area. -->
+  <rect width="1080" height="316" fill="#eeece5"/>
+  <g fill="#dbe5d6">
+    <rect x="95" y="0" width="125" height="101" rx="9"/>
+    <rect x="595" y="219" width="154" height="127" rx="10"/>
+    <rect x="239" y="219" width="109" height="67" rx="9"/>
+    <rect x="897" y="14" width="117" height="124" rx="10"/>
+  </g>
+  <g stroke="#fffefa" fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 112H358V153H1090M-8 209H769M85 0V333M230 0V330M358 -7V337M490 -9V322M585 -9V312M759 -2V318M883 0V324M1025 -10V318"/>
+    <path d="M6 38H85M231 43H758M-5 294H1085M585 90H1152M732 257H1120M0 165H85M312 209V112M883 81V-5" stroke-width="7"/>
+  </g>
+  <path d="M394 -16C398 56 447 53 442 126C436 210 380 240 426 338" fill="none" stroke="#b9dfe8" stroke-width="32"/>
+  <path d="M390 153H477" fill="none" stroke="#fffefa" stroke-width="20"/>
+  <circle cx="617" cy="153" r="94" fill="#ffbf06" fill-opacity=".20" stroke="#be8103" stroke-width="2" stroke-dasharray="6 6"/>
+  <circle class="marker" cx="617" cy="153" r="93" stroke="#f2a600" fill="none" stroke-width="3" opacity="0"/>
+  <path d="M85 209H230V112H358V153H548" fill="none" stroke="#191916" stroke-width="4" stroke-dasharray="5 10" stroke-linecap="round"/>
+  <path class="trail" d="M85 209H230V112H358V153H548" fill="none" stroke="#191916" stroke-width="6" stroke-dasharray="602 602" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(85 209)">
+    <circle r="22" fill="#171714"/><path d="M-11 -2L0 -12L11 -2V9H3V1H-3V9H-11Z" fill="#fff"/>
+    <text text-anchor="middle" y="50" font-size="19" font-weight="bold">Home</text>
+  </g>
+  <g transform="translate(617 153)">
+    <ellipse rx="13" ry="4" fill="#84620a" opacity=".22"/>
+    <path d="M0 0C-6 -7 -26 -29 -26 -44A26 26 0 0 1 26 -44C26 -29 6 -7 0 0Z" fill="#171714"/>
+    <circle cy="-44" r="11" fill="#ffc219"/>
+    <rect x="-89" y="15" width="178" height="38" fill="#fff" rx="19"/>
+    <text text-anchor="middle" y="40" font-size="19" font-weight="bold">Jayanti Sweets</text>
+  </g>
+  <g class="user" transform="translate(548 153)">
+    <circle r="21" fill="#ffbd04" opacity=".4"/>
+    <circle r="13" fill="#ffbd04" stroke="#171714" stroke-width="3"/>
+    <circle r="4.5" fill="#171714"/>
+  </g>
+  <g class="waiting">
+    <rect x="733" y="90" width="316" height="136" rx="23" fill="#fff"/>
+    <circle cx="773" cy="131" r="19" fill="#ffbf06"/>
+    <path d="M765 131L771 137L781 125" fill="none" stroke="#171714" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="805" y="138" font-weight="bold" font-size="21">Reminder saved</text>
+    <text x="754" y="178" font-size="21" font-weight="bold">Pick up 1 kg of rasmalai</text>
+    <text x="754" y="204" font-size="17">When you reach Jayanti Sweets</text>
+  </g>
+  <g class="alert">
+    <rect x="733" y="90" width="316" height="136" rx="23" fill="#171715"/>
+    <circle cx="773" cy="131" r="19" fill="#ffc114"/>
+    <path d="M765 136C766 134 767 134 767 130C767 120 779 120 779 130C779 134 780 134 781 136ZM771 139Q773 142 775 139" fill="none" stroke="#171714" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="805" y="138" font-weight="bold" font-size="21" style="fill:#fff">BringIt</text>
+    <text x="1027" y="136" text-anchor="end" style="fill:#d0d0ca" font-size="16">now</text>
+    <text x="754" y="178" font-weight="bold" font-size="21" style="fill:#fff">Pick up 1 kg of rasmalai</text>
+    <text x="754" y="204" style="fill:#d0d0ca" font-size="17">Near Jayanti Sweets</text>
+  </g>
+</svg>
